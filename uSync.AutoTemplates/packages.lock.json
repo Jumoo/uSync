@@ -4,9 +4,9 @@
     "net11.0": {
       "Umbraco.Cms.Core": {
         "type": "Direct",
-        "requested": "[19.0.0-rc1, )",
-        "resolved": "19.0.0-rc1",
-        "contentHash": "q1M93IhpNDphTTJPqOsSbaJAQ/XorFM0bWekotJOgw0mAyofO26WqqZ8iNJDpPTg38HAyPIz7f0oc4+uz2b0aA==",
+        "requested": "[19.0.0-rc3, )",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "+CdWkgo00vr46RvupJM70Mt5bwtNjutjEurbXsPANn8iVtacVSprygQN07XDWRRayZPPSbpUMv/xbhz3jApzIQ==",
         "dependencies": {
           "Microsoft.Extensions.Caching.Memory": "11.0.0",
           "Microsoft.Extensions.DependencyInjection": "11.0.0",
