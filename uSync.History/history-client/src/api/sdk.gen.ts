@@ -42,7 +42,7 @@ export class History {
   public static clearHistory<ThrowOnError extends boolean = true>(
     options?: Options<ClearHistoryData, ThrowOnError>,
   ): RequestResult<ClearHistoryResponses, ClearHistoryErrors, ThrowOnError> {
-    return (options?.client ?? client).get<
+    return (options?.client ?? client).post<
       ClearHistoryResponses,
       ClearHistoryErrors,
       ThrowOnError

@@ -43,7 +43,7 @@ namespace uSync.History.Controllers
         public async Task<IEnumerable<HistoryInfo>> GetHistory()
             => await _syncHistoryService.GetHistoryAsync();
 
-        [HttpGet("ClearHistory")]
+        [HttpPost("ClearHistory")]
         [ProducesResponseType(200)]
         public void ClearHistory()
             => _syncHistoryService.ClearHistory();

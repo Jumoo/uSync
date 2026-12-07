@@ -100,6 +100,7 @@ public class uSyncPerformActionController : uSyncControllerBase
     [HttpPost("ProcessUpload")]
     [ProducesResponseType<UploadImportResult>(StatusCodes.Status200OK)]
     [ProducesErrorResponseType(typeof(NotFoundResult))]
+    [Authorize(Policy = AuthorizationPolicies.RequireAdminAccess)]
     public async Task<IActionResult> ProcessUpload(Guid tempKey)
     {
         var tempFile = await _temporaryFileService.GetAsync(tempKey);
