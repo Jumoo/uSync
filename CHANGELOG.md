@@ -9,6 +9,20 @@ re-export), see [`changes/format.md`](changes/format.md).
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 History is backfilled from the v18 release history starting at `v18.0.0`.
 
+## [19.0.0] - 2026-12-10
+
+First stable release of uSync for **Umbraco 19**. Includes everything in the
+19.0.0 beta and release candidates below, and everything in 18.x up to
+18.3.4.
+
+### Changed
+
+- Targets `net11.0` (.NET 11) and Umbraco 19.
+- Built against Umbraco 19.0.0 and Jumoo.Json 19.0.0.
+- **`KeepOnceFileOnErrors` defaults to `true`.** A startup import that
+  reports errors leaves the once file in place, so the import runs again at
+  the next startup. Set it to `false` to keep the 18.x behaviour.
+
 ## [19.0.0-rc3] - 2026-12-01
 
 Release candidate for **Umbraco 19**. Includes everything in 18.3.3 and
