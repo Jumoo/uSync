@@ -45,7 +45,7 @@ export const getHistoryClearHistory = <ThrowOnError extends boolean = false>(
   GetHistoryClearHistoryErrors,
   ThrowOnError
 > =>
-  (options?.client ?? client).get<
+  (options?.client ?? client).post<
     GetHistoryClearHistoryResponses,
     GetHistoryClearHistoryErrors,
     ThrowOnError
