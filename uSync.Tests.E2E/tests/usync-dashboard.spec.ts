@@ -1,5 +1,4 @@
-import { expect } from '@playwright/test';
-import { test } from '@umbraco/playwright-testhelpers';
+import { expect, test } from './fixtures';
 
 test.describe('uSync dashboard', () => {
 	test.beforeEach(async ({ umbracoUi }) => {
@@ -8,7 +7,7 @@ test.describe('uSync dashboard', () => {
 		await umbracoUi.page.getByRole('link', { name: 'uSync', exact: true }).click();
 	});
 
-	test('opens from the synchronisation section', { tag: '@smoke' }, async ({ umbracoUi }) => {
+	test('opens from the synchronisation section', { tag: '@smoke' }, async ({ umbracoUi, problems }) => {
 		const page = umbracoUi.page;
 
 		await expect(page.locator('usync-workspace-root')).toBeVisible();
@@ -18,7 +17,15 @@ test.describe('uSync dashboard', () => {
 		}
 	});
 
-	test('shows the actions for each group', { tag: '@smoke' }, async ({ umbracoUi }) => {
+	for (const [view, element] of [['settings', 'usync-settings-view'], ['addons', 'usync-addons-view']]) {
+		test('opens the ' + view + ' view', { tag: '@smoke' }, async ({ umbracoUi, problems }) => {
+			const page = umbracoUi.page;
+			await page.getByTestId('workspace:view-link:usync.workspace.' + view).click();
+			await expect(page.locator(element)).toBeVisible();
+		});
+	}
+
+	test('shows the actions for each group', { tag: '@smoke' }, async ({ umbracoUi, problems }) => {
 		const settings = umbracoUi.page
 			.locator('usync-action-box')
 			.filter({ has: umbracoUi.page.getByRole('heading', { name: 'Settings' }) });
@@ -30,7 +37,7 @@ test.describe('uSync dashboard', () => {
 		}
 	});
 
-	test('can run a report', async ({ umbracoUi }) => {
+	test('can run a report', async ({ umbracoUi, problems }) => {
 		test.setTimeout(3 * 60 * 1000);
 
 		const page = umbracoUi.page;
@@ -44,7 +51,7 @@ test.describe('uSync dashboard', () => {
 		await expect(page.locator('usync-results')).toBeVisible({ timeout: 2 * 60 * 1000 });
 	});
 
-	test('can search the report results', async ({ umbracoUi }) => {
+	test('can search the report results', async ({ umbracoUi, problems }) => {
 		test.setTimeout(3 * 60 * 1000);
 
 		const page = umbracoUi.page;
