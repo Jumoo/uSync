@@ -1,14 +1,10 @@
-import { expect, type Page } from '@playwright/test';
-import { ConstantHelper, test } from '@umbraco/playwright-testhelpers';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import { type Page } from '@playwright/test';
+import { expect, test } from './fixtures';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
+import { canWriteFixtures, syncFolder } from './site';
 
-// the preview tests need their own items in the site's uSync folder, so they only
-// run against the local uSyncSource.Site (not a site set with UMBRACO_URL).
-const root = dirname(fileURLToPath(import.meta.url));
-const syncFolder = join(root, '../../uSyncSource.Site/uSync/v17');
-const canWriteFixtures = !process.env.UMBRACO_URL && existsSync(syncFolder);
+// the preview tests need their own items in the site's uSync folder (see ./site).
 
 const dataTypeKey = 'e2e0f1a2-b3c4-4d5e-8f60-718293a4b5c6';
 const contentTypeKey = 'e2e1a2b3-c4d5-4e6f-8071-8293a4b5c6d7';
@@ -144,10 +140,11 @@ async function openPreview(page: Page, group: string, item: string) {
 }
 
 test.describe('uSync item preview', () => {
-	test.skip(!canWriteFixtures, 'needs the local uSyncSource.Site uSync folder');
+	test.skip(!canWriteFixtures, "needs the site's uSync folder");
 
 	test.beforeAll(() => {
 		for (const [file, content] of Object.entries(fixtures)) {
+			mkdirSync(dirname(join(syncFolder, file)), { recursive: true });
 			writeFileSync(join(syncFolder, file), content);
 		}
 	});
@@ -162,7 +159,7 @@ test.describe('uSync item preview', () => {
 		test.setTimeout(3 * 60 * 1000);
 
 		await umbracoUi.goToBackOffice();
-		await umbracoUi.content.goToSection(ConstantHelper.sections.settings);
+		await umbracoUi.content.goToSection('Synchronisation');
 		await umbracoUi.page.getByRole('link', { name: 'uSync', exact: true }).click();
 
 		const settings = umbracoUi.page
@@ -172,7 +169,7 @@ test.describe('uSync item preview', () => {
 		await expect(umbracoUi.page.locator('usync-results')).toBeVisible({ timeout: 2 * 60 * 1000 });
 	});
 
-	test('previews a new data type with its editor', async ({ umbracoUi }) => {
+	test('previews a new data type with its editor', async ({ umbracoUi, problems }) => {
 		const modal = await openPreview(umbracoUi.page, 'DataTypes', 'E2E Preview Text');
 		const preview = modal.locator('usync-data-type-preview');
 
@@ -182,7 +179,7 @@ test.describe('uSync item preview', () => {
 		await expect(preview).toContainText('maxChars');
 	});
 
-	test('previews a new content type that uses a new data type', async ({ umbracoUi }) => {
+	test('previews a new content type that uses a new data type', async ({ umbracoUi, problems }) => {
 		const modal = await openPreview(umbracoUi.page, 'Content Types', 'e2ePreviewPage');
 		const preview = modal.locator('usync-content-type-preview');
 
@@ -197,7 +194,7 @@ test.describe('uSync item preview', () => {
 		await expect(property.locator('umb-property-editor-ui-text-box')).toBeVisible();
 	});
 
-	test('previews a new content type with a new composition', async ({ umbracoUi }) => {
+	test('previews a new content type with a new composition', async ({ umbracoUi, problems }) => {
 		const modal = await openPreview(umbracoUi.page, 'Content Types', 'e2ePreviewPage');
 		const preview = modal.locator('usync-content-type-preview');
 
@@ -212,7 +209,10 @@ test.describe('uSync item preview', () => {
 const newPageKey = 'e2e9a2b3-4c5d-46e7-8f80-91a2b3c4d5e6';
 
 test.describe('uSync content preview', () => {
-	test.skip(!canWriteFixtures, 'needs the local uSyncSource.Site uSync folder');
+	test.skip(
+		!canWriteFixtures || !existsSync(join(syncFolder, 'Content/about.config')),
+		"needs the starter kit's About page in the site's uSync folder",
+	);
 
 	// the about page is changed in place (and put back afterwards), the new page is a copy of contact.
 	const aboutFile = join(syncFolder, 'Content/about.config');
@@ -246,7 +246,7 @@ test.describe('uSync content preview', () => {
 		test.setTimeout(3 * 60 * 1000);
 
 		await umbracoUi.goToBackOffice();
-		await umbracoUi.content.goToSection(ConstantHelper.sections.settings);
+		await umbracoUi.content.goToSection('Synchronisation');
 		await umbracoUi.page.getByRole('link', { name: 'uSync', exact: true }).click();
 
 		const content = umbracoUi.page
@@ -256,7 +256,7 @@ test.describe('uSync content preview', () => {
 		await expect(umbracoUi.page.locator('usync-results')).toBeVisible({ timeout: 2 * 60 * 1000 });
 	});
 
-	test('previews changed values with the real editors', async ({ umbracoUi }) => {
+	test('previews changed values with the real editors', async ({ umbracoUi, problems }) => {
 		const modal = await openPreview(umbracoUi.page, 'Content', 'About');
 		const preview = modal.locator('usync-content-preview');
 		const [current, incoming] = [preview.locator('.side').first(), preview.locator('.side').last()];
@@ -278,7 +278,7 @@ test.describe('uSync content preview', () => {
 		await expect(incoming.locator('.property')).toHaveCount(1);
 	});
 
-	test('previews a new page', async ({ umbracoUi }) => {
+	test('previews a new page', async ({ umbracoUi, problems }) => {
 		const modal = await openPreview(umbracoUi.page, 'Content', 'E2E Preview Content');
 		const preview = modal.locator('usync-content-preview');
 
