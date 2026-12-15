@@ -1,5 +1,6 @@
 export default {
   uSyncHistory: {
+    history: "Historik",
     clear: "Rensa",
     clearWarning: "Detta raderar all historikdata för uSync.",
     empty: "Du har inte synkroniserat något än",

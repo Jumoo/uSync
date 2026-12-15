@@ -1,5 +1,6 @@
 export default {
   uSyncHistory: {
+    history: "Historial",
     clear: "Borrar",
     clearWarning: "Esto borrará todos los datos del historial de uSync.",
     empty: "Todavía no ha sincronizado nada",
