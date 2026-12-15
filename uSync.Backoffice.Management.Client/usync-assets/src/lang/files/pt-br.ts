@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'O uSync está executando este processo em segundo plano. Se você sair desta página, ele continuará em execução.',
 
+		dismissBackgroundRun: 'Não está realmente em execução? Redefinir esta visualização',
+
 		connectionLost:
 			'a conexão com o servidor foi perdida. O processo continuará em segundo plano, mas você não verá atualizações aqui.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Ação',
 		changeItem: 'Item',
-		changeDiffrence: 'Diferença',
+		changeDifference: 'Diferença',
 
 		changeProperty: 'Propriedade',
 		changeRawXml: 'XML bruto',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(Na versão completa do uSync, a conversão acontecerá aqui.)</em></p>`,
 
-		legacyCopy: `<h4>Copiar para uSync/v14</h4>
-					<p>Você pode copiar sua pasta %0% para a pasta ~/uSync/v14<br />e executar uma importação.</p>
+		legacyCopy: `<h4>Copiar para %1%</h4>
+					<p>Você pode copiar sua pasta %0% para a pasta %1%<br />e executar uma importação.</p>
 					<p>Se nada precisar ser convertido, tudo deverá ser importado.</p>
 					<p><strong>Remova ou renomeie a pasta %0% para não ver mais esta janela</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Tem certeza de que deseja ignorar os arquivos da pasta legada do uSync?',
 
+		legacyHeadline: 'Pasta legada do uSync detectada',
+		legacyFilesHeadline: 'Arquivos legados do uSync detectados',
+		legacyFound: 'O uSync encontrou uma pasta antiga do uSync em <strong>%0%</strong>. É provável que o conteúdo precise ser convertido de alguma forma.',
+		legacyObsoleteHeadline: 'Tipos de dado obsoletos',
+		legacyObsoleteIntro: 'Os seguintes tipos de dado, encontrados na pasta legada, não são mais suportados no Umbraco 14+ e precisarão ser convertidos.',
+		legacyConvert: 'Você pode converter estes tipos de dado usando <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Substituir a pasta v%0%',
+		legacyOverwriteDesc: 'Copiar o conteúdo da pasta legada para a nova pasta %0%',
+		legacyCopyConfirm: 'Copiar',
+		legacyIgnore: 'Ignorar pasta legada',
+		legacyIgnoreDesc: 'Ignorar a pasta legada e continuar',
+		legacyIgnoreConfirm: 'Ignorar',
+
 		errorHeader:
 			'Este item encontrou um erro durante o processo. Os detalhes estão abaixo:',
 
 		uploadIntro: 'Selecione um arquivo zip com os arquivos uSync que deseja enviar',
 		uploadSuccess: 'Os arquivos foram enviados e extraídos para a pasta uSync',
 		uploadError: 'Ocorreu um erro ao enviar os arquivos',
+		selectZipFile: 'Selecionar arquivo zip do uSync',
+		viewError: 'Ver erro',
+		findOutMore: 'Saiba mais',
 
 		itemTypeILanguage: 'Idioma',
 		itemTypeIDictionaryItem: 'Item de dicionário',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Grupos de handlers que podem ser vistos/usados no painel',
 
 		failOnMissingParent: 'Falhar se o pai estiver ausente',
-		failOnMissingParentDesc: 'Falhar se o pai estiver ausente',
+		failOnMissingParentDesc: 'Falhar a importação de um item quando o item pai estiver ausente',
 
 		currentHandlerSet: 'Conjunto atual',
 

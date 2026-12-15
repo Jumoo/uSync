@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync가 이 작업을 백그라운드에서 실행 중입니다. 이 페이지를 떠나도 작업은 계속 실행됩니다.',
 
+		dismissBackgroundRun: '실제로 실행 중이 아닌가요? 이 화면 초기화',
+
 		connectionLost:
 			'서버와의 연결이 끊어졌습니다. 작업은 백그라운드에서 계속 실행되지만 여기에서 진행 상황을 볼 수 없습니다.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: '작업',
 		changeItem: '항목',
-		changeDiffrence: '차이',
+		changeDifference: '차이',
 
 		changeProperty: '속성',
 		changeRawXml: '원본 XML',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(정식 uSync 릴리스에서는 여기에서 변환이 이루어집니다.)</em></p>`,
 
-		legacyCopy: `<h4>uSync/v14로 복사</h4>
-					<p>%0% 폴더를 ~/uSync/v14 폴더로 복사한 다음<br />가져오기를 실행할 수 있습니다.</p>
+		legacyCopy: `<h4>%1%로 복사</h4>
+					<p>%0% 폴더를 %1% 폴더로 복사한 다음<br />가져오기를 실행할 수 있습니다.</p>
 					<p>변환할 항목이 없다면 모든 항목을 가져올 수 있습니다.</p>
 					<p><strong>이 팝업이 다시 나타나지 않게 하려면 %0% 폴더를 제거하거나 이름을 바꾸세요</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'이전 uSync 폴더의 파일을 무시하시겠습니까?',
 
+		legacyHeadline: '이전 uSync 폴더가 감지됨',
+		legacyFilesHeadline: '이전 uSync 파일이 감지됨',
+		legacyFound: 'uSync가 <strong>%0%</strong>에서 이전 버전의 uSync 폴더를 찾았습니다. 이 콘텐츠는 어떤 방식으로든 변환이 필요할 가능성이 큽니다.',
+		legacyObsoleteHeadline: '더 이상 사용되지 않는 데이터 유형',
+		legacyObsoleteIntro: '이전 폴더에서 발견된 다음 데이터 유형은 Umbraco 14 이상에서 더 이상 지원되지 않으므로 변환해야 합니다.',
+		legacyConvert: '<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>를 사용하여 이 데이터 유형을 변환할 수 있습니다',
+		legacyOverwrite: 'v%0% 폴더 덮어쓰기',
+		legacyOverwriteDesc: '이전 폴더의 내용을 새 %0% 폴더로 복사합니다',
+		legacyCopyConfirm: '복사',
+		legacyIgnore: '이전 폴더 무시',
+		legacyIgnoreDesc: '이전 폴더를 무시하고 계속합니다',
+		legacyIgnoreConfirm: '무시',
+
 		errorHeader:
 			'처리 중 이 항목에서 오류가 발생했습니다. 자세한 내용은 아래와 같습니다:',
 
 		uploadIntro: '업로드할 uSync 파일이 들어 있는 zip 파일을 선택하세요',
 		uploadSuccess: '파일을 업로드하여 uSync 폴더에 압축을 풀었습니다',
 		uploadError: '파일을 업로드하는 중 오류가 발생했습니다',
+		selectZipFile: 'uSync zip 파일 선택',
+		viewError: '오류 보기',
+		findOutMore: '자세히 알아보기',
 
 		itemTypeILanguage: '언어',
 		itemTypeIDictionaryItem: '사전 항목',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: '대시보드에서 보고 사용할 수 있는 핸들러 그룹',
 
 		failOnMissingParent: '상위 항목이 없으면 실패',
-		failOnMissingParentDesc: '상위 항목이 없으면 실패',
+		failOnMissingParentDesc: '상위 항목이 없으면 항목 가져오기를 실패 처리합니다',
 
 		currentHandlerSet: '현재 세트',
 

@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync đang chạy tiến trình này ở chế độ nền, nếu bạn rời khỏi trang này, tiến trình vẫn tiếp tục chạy.',
 
+		dismissBackgroundRun: 'Thực ra không chạy? Đặt lại chế độ xem này',
+
 		connectionLost:
 			'đã mất kết nối tới máy chủ, tiến trình sẽ tiếp tục chạy ở chế độ nền nhưng bạn sẽ không thấy cập nhật tại đây.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Hành động',
 		changeItem: 'Mục',
-		changeDiffrence: 'Khác biệt',
+		changeDifference: 'Khác biệt',
 
 		changeProperty: 'Thuộc tính',
 		changeRawXml: 'XML gốc',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(Trong bản phát hành uSync đầy đủ, việc chuyển đổi sẽ diễn ra tại đây.)</em></p>`,
 
-		legacyCopy: `<h4>Sao chép vào uSync/v14</h4>
-					<p>Bạn có thể sao chép thư mục %0% vào thư mục ~/uSync/v14<br />và chạy nhập.</p>
+		legacyCopy: `<h4>Sao chép vào %1%</h4>
+					<p>Bạn có thể sao chép thư mục %0% vào thư mục %1%<br />và chạy nhập.</p>
 					<p>Nếu không có gì cần chuyển đổi, mọi thứ sẽ được nhập.</p>
 					<p><strong>Xóa hoặc đổi tên thư mục %0% để cửa sổ này không hiện lại</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Bạn có chắc chắn muốn bỏ qua các tệp trong thư mục uSync cũ không?',
 
+		legacyHeadline: 'Phát hiện thư mục uSync cũ',
+		legacyFilesHeadline: 'Phát hiện tệp uSync cũ',
+		legacyFound: 'uSync đã tìm thấy một thư mục uSync cũ tại <strong>%0%</strong>. Có thể nội dung trong đó cần được chuyển đổi theo cách nào đó.',
+		legacyObsoleteHeadline: 'Kiểu dữ liệu lỗi thời',
+		legacyObsoleteIntro: 'Các kiểu dữ liệu sau, được tìm thấy trong thư mục cũ, không còn được hỗ trợ trong Umbraco 14+ và cần được chuyển đổi.',
+		legacyConvert: 'Bạn có thể chuyển đổi các kiểu dữ liệu này bằng <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Ghi đè thư mục v%0%',
+		legacyOverwriteDesc: 'Sao chép nội dung của thư mục cũ vào thư mục %0% mới',
+		legacyCopyConfirm: 'Sao chép',
+		legacyIgnore: 'Bỏ qua thư mục cũ',
+		legacyIgnoreDesc: 'Bỏ qua thư mục cũ và tiếp tục',
+		legacyIgnoreConfirm: 'Bỏ qua',
+
 		errorHeader:
 			'Mục này đã gặp lỗi trong quá trình xử lý, chi tiết bên dưới:',
 
 		uploadIntro: 'Chọn tệp zip chứa các tệp uSync mà bạn muốn tải lên',
 		uploadSuccess: 'Các tệp đã được tải lên và giải nén vào thư mục uSync',
 		uploadError: 'Đã xảy ra lỗi khi tải tệp lên',
+		selectZipFile: 'Chọn tệp zip uSync',
+		viewError: 'Xem lỗi',
+		findOutMore: 'Tìm hiểu thêm',
 
 		itemTypeILanguage: 'Ngôn ngữ',
 		itemTypeIDictionaryItem: 'Mục từ điển',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Các nhóm trình xử lý có thể xem/sử dụng trên bảng điều khiển',
 
 		failOnMissingParent: 'Thất bại khi thiếu mục cha',
-		failOnMissingParentDesc: 'Thất bại khi thiếu mục cha',
+		failOnMissingParentDesc: 'Nhập một mục sẽ thất bại khi thiếu mục cha của nó',
 
 		currentHandlerSet: 'Bộ hiện tại',
 

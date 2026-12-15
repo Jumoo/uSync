@@ -4,5 +4,7 @@ export default {
     clearWarning: "Aceasta va șterge toate datele din istoricul uSync.",
     empty: "Nu ați sincronizat încă nimic",
     disabled: "Istoricul uSync este dezactivat",
+    method: "Metodă",
+    changes: "Modificări",
   },
 };

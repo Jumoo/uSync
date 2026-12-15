@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'O uSync está a executar este processo em segundo plano; se sair desta página, o processo continuará a ser executado.',
 
+		dismissBackgroundRun: 'Não está realmente em execução? Repor esta vista',
+
 		connectionLost:
 			'a ligação ao servidor foi perdida; o processo continuará a ser executado em segundo plano, mas não verá atualizações aqui.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Ação',
 		changeItem: 'Item',
-		changeDiffrence: 'Diferença',
+		changeDifference: 'Diferença',
 
 		changeProperty: 'Propriedade',
 		changeRawXml: 'XML em bruto',
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(Na versão completa do uSync, a conversão acontecerá aqui.)</em></p>`,
 
-		legacyCopy: `<h4>Copiar para uSync/v14</h4>
-					<p>Pode copiar a sua pasta %0% para a pasta ~/uSync/v14<br />e executar uma importação.</p>
+		legacyCopy: `<h4>Copiar para %1%</h4>
+					<p>Pode copiar a sua pasta %0% para a pasta %1%<br />e executar uma importação.</p>
 					<p>Se nada precisar de ser convertido, tudo deverá ser importado.</p>
-					<p><strong>Remova ou renomeie a pasta %0% para evitar esta	janela</strong></p>`,
+					<p><strong>Remova ou renomeie a pasta %0% para evitar esta janela</strong></p>`,
 
 		hmacMismatch: `<h4>HMAC não corresponde <uui-icon name="alert"></uui-icon></h4>
 			<p>Parece que a definição <code>Imaging:HMAC</code> usada para gerar os ficheiros na pasta uSync não corresponde à definição atual deste site.</p>
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Tem a certeza de que pretende ignorar os ficheiros da pasta uSync antiga?',
 
+		legacyHeadline: 'Pasta uSync antiga detetada',
+		legacyFilesHeadline: 'Ficheiros uSync antigos detetados',
+		legacyFound: 'O uSync encontrou uma pasta uSync antiga em <strong>%0%</strong>. É provável que o conteúdo precise de ser convertido de alguma forma.',
+		legacyObsoleteHeadline: 'Tipos de dados obsoletos',
+		legacyObsoleteIntro: 'Os seguintes tipos de dados, encontrados na pasta antiga, já não são suportados no Umbraco 14+ e terão de ser convertidos.',
+		legacyConvert: 'Pode converter estes tipos de dados com <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Substituir a pasta v%0%',
+		legacyOverwriteDesc: 'Copiar o conteúdo da pasta antiga para a nova pasta %0%',
+		legacyCopyConfirm: 'Copiar',
+		legacyIgnore: 'Ignorar pasta antiga',
+		legacyIgnoreDesc: 'Ignorar a pasta antiga e continuar',
+		legacyIgnoreConfirm: 'Ignorar',
+
 		errorHeader:
 			'Este item encontrou um erro durante o processo; os detalhes estão abaixo:',
 
 		uploadIntro: 'Selecione um ficheiro zip com os ficheiros uSync que pretende carregar',
 		uploadSuccess: 'Os ficheiros foram carregados e extraídos para a pasta uSync',
 		uploadError: 'Ocorreu um erro ao carregar os ficheiros',
+		selectZipFile: 'Selecionar ficheiro zip do uSync',
+		viewError: 'Ver erro',
+		findOutMore: 'Saber mais',
 
 		itemTypeILanguage: 'Idioma',
 		itemTypeIDictionaryItem: 'Item de dicionário',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Grupos de handlers que podem ser vistos/usados no painel',
 
 		failOnMissingParent: 'Falhar se o pai estiver em falta',
-		failOnMissingParentDesc: 'Falhar se o pai estiver em falta',
+		failOnMissingParentDesc: 'Falhar a importação de um item quando o item pai estiver em falta',
 
 		currentHandlerSet: 'Conjunto atual',
 

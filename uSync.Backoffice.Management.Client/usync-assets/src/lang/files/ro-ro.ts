@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync rulează acest proces în fundal; dacă părăsiți această pagină, procesul va continua să ruleze.',
 
+		dismissBackgroundRun: 'Nu rulează de fapt? Resetați această vizualizare',
+
 		connectionLost:
 			'conexiunea cu serverul a fost pierdută; procesul va continua să ruleze în fundal, dar nu veți mai vedea actualizări aici.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Acțiune',
 		changeItem: 'Element',
-		changeDiffrence: 'Diferență',
+		changeDifference: 'Diferență',
 
 		changeProperty: 'Proprietate',
 		changeRawXml: 'XML brut',
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(În versiunea completă uSync, conversia va avea loc aici.)</em></p>`,
 
-		legacyCopy: `<h4>Copiere în uSync/v14</h4>
-					<p>Puteți copia folderul %0% în folderul ~/uSync/v14<br />și rula un import.</p>
+		legacyCopy: `<h4>Copiere în %1%</h4>
+					<p>Puteți copia folderul %0% în folderul %1%<br />și rula un import.</p>
 					<p>Dacă nimic nu trebuie convertit, totul ar trebui să se importe.</p>
-					<p><strong>Eliminați sau redenumiți folderul %0% pentru a nu mai vedea această	fereastră</strong></p>`,
+					<p><strong>Eliminați sau redenumiți folderul %0% pentru a nu mai vedea această fereastră</strong></p>`,
 
 		hmacMismatch: `<h4>Nepotrivire HMAC <uui-icon name="alert"></uui-icon></h4>
 			<p>Se pare că setarea <code>Imaging:HMAC</code> folosită la generarea fișierelor din folderul uSync nu corespunde setării curente a acestui site.</p>
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Sigur doriți să ignorați fișierele din folderul uSync vechi?',
 
+		legacyHeadline: 'A fost detectat un folder uSync vechi',
+		legacyFilesHeadline: 'Au fost detectate fișiere uSync vechi',
+		legacyFound: 'uSync a găsit un folder uSync vechi la <strong>%0%</strong>. Probabil conținutul acestuia va trebui convertit într-un fel.',
+		legacyObsoleteHeadline: 'Tipuri de date învechite',
+		legacyObsoleteIntro: 'Următoarele tipuri de date, găsite în folderul vechi, nu mai sunt acceptate în Umbraco 14+ și vor trebui convertite.',
+		legacyConvert: 'Puteți converti aceste tipuri de date folosind <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Suprascrie folderul v%0%',
+		legacyOverwriteDesc: 'Copiază conținutul folderului vechi în noul folder %0%',
+		legacyCopyConfirm: 'Copiază',
+		legacyIgnore: 'Ignoră folderul vechi',
+		legacyIgnoreDesc: 'Ignoră folderul vechi și continuă',
+		legacyIgnoreConfirm: 'Ignoră',
+
 		errorHeader:
 			'Acest element a întâmpinat o eroare în timpul procesului; detaliile sunt mai jos:',
 
 		uploadIntro: 'Selectați un fișier zip cu fișierele uSync pe care doriți să le încărcați',
 		uploadSuccess: 'Fișierele au fost încărcate și extrase în folderul uSync',
 		uploadError: 'A apărut o eroare la încărcarea fișierelor',
+		selectZipFile: 'Selectați fișierul zip uSync',
+		viewError: 'Vezi eroarea',
+		findOutMore: 'Aflați mai multe',
 
 		itemTypeILanguage: 'Limbă',
 		itemTypeIDictionaryItem: 'Element de dicționar',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Grupuri de handlere care pot fi văzute/folosite în panoul de control',
 
 		failOnMissingParent: 'Eșuează dacă lipsește părintele',
-		failOnMissingParentDesc: 'Eșuează dacă lipsește părintele',
+		failOnMissingParentDesc: 'Importul unui element eșuează dacă elementul său părinte lipsește',
 
 		currentHandlerSet: 'Setul curent',
 

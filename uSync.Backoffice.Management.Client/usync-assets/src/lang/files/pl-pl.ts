@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync wykonuje ten proces w tle; jeśli opuścisz tę stronę, będzie on kontynuowany.',
 
+		dismissBackgroundRun: 'W rzeczywistości nic nie działa? Zresetuj ten widok',
+
 		connectionLost:
 			'utracono połączenie z serwerem; proces będzie kontynuowany w tle, ale nie zobaczysz tutaj aktualizacji.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Akcja',
 		changeItem: 'Element',
-		changeDiffrence: 'Różnica',
+		changeDifference: 'Różnica',
 
 		changeProperty: 'Właściwość',
 		changeRawXml: 'Surowy XML',
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(W pełnej wersji uSync konwersja będzie odbywać się tutaj.)</em></p>`,
 
-		legacyCopy: `<h4>Kopiuj do uSync/v14</h4>
-					<p>Możesz skopiować folder %0% do folderu ~/uSync/v14<br />i uruchomić import.</p>
+		legacyCopy: `<h4>Kopiuj do %1%</h4>
+					<p>Możesz skopiować folder %0% do folderu %1%<br />i uruchomić import.</p>
 					<p>Jeśli nic nie wymaga konwersji, wszystko powinno się zaimportować.</p>
-					<p><strong>Usuń folder %0% lub zmień jego nazwę, aby to	okno przestało się pojawiać</strong></p>`,
+					<p><strong>Usuń folder %0% lub zmień jego nazwę, aby to okno przestało się pojawiać</strong></p>`,
 
 		hmacMismatch: `<h4>Niezgodność HMAC <uui-icon name="alert"></uui-icon></h4>
 			<p>Wygląda na to, że ustawienie <code>Imaging:HMAC</code> użyte do wygenerowania plików w folderze uSync nie zgadza się z bieżącym ustawieniem tej witryny.</p>
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Czy na pewno chcesz ignorować pliki w starszym folderze uSync?',
 
+		legacyHeadline: 'Wykryto starszy folder uSync',
+		legacyFilesHeadline: 'Wykryto starsze pliki uSync',
+		legacyFound: 'uSync znalazł stary folder uSync w lokalizacji <strong>%0%</strong>. Prawdopodobnie jego zawartość będzie wymagała jakiejś konwersji.',
+		legacyObsoleteHeadline: 'Przestarzałe typy danych',
+		legacyObsoleteIntro: 'Poniższe typy danych, znalezione w starszym folderze, nie są już obsługiwane w Umbraco 14+ i trzeba je przekonwertować.',
+		legacyConvert: 'Możesz przekonwertować te typy danych za pomocą <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Nadpisz folder v%0%',
+		legacyOverwriteDesc: 'Skopiuj zawartość starszego folderu do nowego folderu %0%',
+		legacyCopyConfirm: 'Kopiuj',
+		legacyIgnore: 'Ignoruj starszy folder',
+		legacyIgnoreDesc: 'Zignoruj starszy folder i kontynuuj',
+		legacyIgnoreConfirm: 'Ignoruj',
+
 		errorHeader:
 			'W trakcie procesu przy tym elemencie wystąpił błąd, szczegóły poniżej:',
 
 		uploadIntro: 'Wybierz plik zip z plikami uSync, które chcesz przesłać',
 		uploadSuccess: 'Pliki zostały przesłane i rozpakowane do folderu uSync',
 		uploadError: 'Wystąpił błąd podczas przesyłania plików',
+		selectZipFile: 'Wybierz plik zip uSync',
+		viewError: 'Pokaż błąd',
+		findOutMore: 'Dowiedz się więcej',
 
 		itemTypeILanguage: 'Język',
 		itemTypeIDictionaryItem: 'Element słownika',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Grupy handlerów, które można zobaczyć/używać na pulpicie',
 
 		failOnMissingParent: 'Błąd przy braku elementu nadrzędnego',
-		failOnMissingParentDesc: 'Błąd przy braku elementu nadrzędnego',
+		failOnMissingParentDesc: 'Przerwij import elementu, gdy brakuje jego elementu nadrzędnego',
 
 		currentHandlerSet: 'Bieżący zestaw',
 

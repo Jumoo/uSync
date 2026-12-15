@@ -74,7 +74,7 @@ export class uSyncFilePicker extends UmbLitElement {
 				@click="${() => this._removeFile()}"
 				compact
 				color="danger"
-				label="Remove">
+				label=${this.localize.term('general_remove')}>
 				<umb-icon name="icon-trash"></umb-icon>
 			</uui-button>
 		</div>`;

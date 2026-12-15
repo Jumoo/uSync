@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync bu işlemi arka planda çalıştırıyor, bu sayfadan ayrılsanız da çalışmaya devam edecek.',
 
+		dismissBackgroundRun: 'Aslında çalışmıyor mu? Bu görünümü sıfırla',
+
 		connectionLost:
 			'sunucuyla bağlantı kesildi, işlem arka planda çalışmaya devam edecek ancak güncellemeleri burada göremeyeceksiniz.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'İşlem',
 		changeItem: 'Öğe',
-		changeDiffrence: 'Fark',
+		changeDifference: 'Fark',
 
 		changeProperty: 'Özellik',
 		changeRawXml: 'Ham XML',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(Tam uSync sürümünde dönüştürme burada yapılacak.)</em></p>`,
 
-		legacyCopy: `<h4>uSync/v14 klasörüne kopyala</h4>
-					<p>%0% klasörünüzü ~/uSync/v14 klasörüne kopyalayıp<br />içe aktarma çalıştırabilirsiniz.</p>
+		legacyCopy: `<h4>%1% klasörüne kopyala</h4>
+					<p>%0% klasörünüzü %1% klasörüne kopyalayıp<br />içe aktarma çalıştırabilirsiniz.</p>
 					<p>Dönüştürülmesi gereken bir şey yoksa her şey içe aktarılmalıdır.</p>
 					<p><strong>Bu açılır pencereyi engellemek için %0% klasörünü kaldırın veya yeniden adlandırın</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Eski uSync klasöründeki dosyaları yok saymak istediğinizden emin misiniz?',
 
+		legacyHeadline: 'Eski uSync klasörü algılandı',
+		legacyFilesHeadline: 'Eski uSync dosyaları algılandı',
+		legacyFound: 'uSync, <strong>%0%</strong> konumunda eski bir uSync klasörü buldu. İçindeki içeriğin muhtemelen bir şekilde dönüştürülmesi gerekecek.',
+		legacyObsoleteHeadline: 'Kullanımdan Kalkmış Veri Türleri',
+		legacyObsoleteIntro: 'Eski klasörde bulunan aşağıdaki veri türleri Umbraco 14+ sürümünde artık desteklenmiyor ve dönüştürülmeleri gerekecek.',
+		legacyConvert: 'Bu veri türlerini <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a> ile dönüştürebilirsiniz',
+		legacyOverwrite: 'v%0% klasörünün üzerine yaz',
+		legacyOverwriteDesc: 'Eski klasörün içeriğini yeni %0% klasörüne kopyala',
+		legacyCopyConfirm: 'Kopyala',
+		legacyIgnore: 'Eski klasörü yok say',
+		legacyIgnoreDesc: 'Eski klasörü yok say ve devam et',
+		legacyIgnoreConfirm: 'Yok say',
+
 		errorHeader:
 			'Bu öğe işlem sırasında bir hatayla karşılaştı, ayrıntılar aşağıdadır:',
 
 		uploadIntro: 'Yüklemek istediğiniz uSync dosyalarını içeren bir zip dosyası seçin',
 		uploadSuccess: 'Dosyalar yüklendi ve uSync klasörüne çıkarıldı',
 		uploadError: 'Dosyalar yüklenirken bir hata oluştu',
+		selectZipFile: 'uSync zip dosyası seçin',
+		viewError: 'Hatayı görüntüle',
+		findOutMore: 'Daha fazla bilgi',
 
 		itemTypeILanguage: 'Dil',
 		itemTypeIDictionaryItem: 'Sözlük öğesi',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Panoda görülebilen/kullanılabilen işleyici grupları',
 
 		failOnMissingParent: 'Üst öğe eksikse başarısız ol',
-		failOnMissingParentDesc: 'Üst öğe eksikse başarısız ol',
+		failOnMissingParentDesc: 'Üst öğesi eksik olan bir öğenin içe aktarılmasını başarısız say',
 
 		currentHandlerSet: 'Geçerli Set',
 

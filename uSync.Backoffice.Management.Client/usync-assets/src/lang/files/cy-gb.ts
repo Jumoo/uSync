@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'Mae uSync yn rhedeg y broses hon yn y cefndir, os byddwch yn gadael y dudalen hon bydd yn parhau i redeg.',
 
+		dismissBackgroundRun: 'Ddim yn rhedeg mewn gwirionedd? Ailosod yr olwg hon',
+
 		connectionLost:
 			'mae\'r cysylltiad â\'r gweinydd wedi\'i golli, bydd y broses yn parhau i redeg yn y cefndir ond ni fyddwch yn gweld diweddariadau yma.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Gweithred',
 		changeItem: 'Eitem',
-		changeDiffrence: 'Gwahaniaeth',
+		changeDifference: 'Gwahaniaeth',
 
 		changeProperty: 'Priodwedd',
 		changeRawXml: 'XML crai',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(Yn y fersiwn llawn o uSync bydd y trosi'n digwydd yma.)</em></p>`,
 
-		legacyCopy: `<h4>Copïo i uSync/v14</h4>
-					<p>Gallwch gopïo eich ffolder %0% i'r ffolder ~/uSync/v14<br />a rhedeg mewnforio.</p>
+		legacyCopy: `<h4>Copïo i %1%</h4>
+					<p>Gallwch gopïo eich ffolder %0% i'r ffolder %1%<br />a rhedeg mewnforio.</p>
 					<p>Os nad oes angen trosi dim, dylai popeth fewnforio.</p>
 					<p><strong>Tynnwch neu ailenwch y ffolder %0% i atal y naidlen hon</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Ydych chi\'n siŵr eich bod am anwybyddu\'r ffeiliau yn yr hen ffolder uSync?',
 
+		legacyHeadline: 'Canfuwyd hen ffolder uSync',
+		legacyFilesHeadline: 'Canfuwyd hen ffeiliau uSync',
+		legacyFound: `Mae uSync wedi dod o hyd i hen ffolder uSync yn <strong>%0%</strong>. Mae'n debygol y bydd angen trosi'r cynnwys mewn rhyw ffordd.`,
+		legacyObsoleteHeadline: 'Mathau o Ddata darfodedig',
+		legacyObsoleteIntro: `Nid yw'r Mathau o Ddata canlynol - a ganfuwyd yn yr hen ffolder - yn cael eu cefnogi mwyach yn Umbraco 14+ a bydd angen eu trosi.`,
+		legacyConvert: `Gallwch drosi'r Mathau o Ddata hyn gan ddefnyddio <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>`,
+		legacyOverwrite: 'Trosysgrifo ffolder v%0%',
+		legacyOverwriteDesc: `Copïo cynnwys yr hen ffolder i'r ffolder %0% newydd`,
+		legacyCopyConfirm: 'Copïo',
+		legacyIgnore: `Anwybyddu'r hen ffolder`,
+		legacyIgnoreDesc: `Anwybyddu'r hen ffolder a pharhau`,
+		legacyIgnoreConfirm: 'Anwybyddu',
+
 		errorHeader:
 			'Daeth yr eitem hon ar draws gwall yn ystod y broses, mae\'r manylion isod:',
 
 		uploadIntro: 'Dewiswch ffeil zip sy\'n cynnwys y ffeiliau uSync rydych am eu llwytho i fyny',
 		uploadSuccess: 'Mae\'r ffeiliau wedi\'u llwytho i fyny a\'u hechdynnu i\'r ffolder uSync',
 		uploadError: 'Bu gwall wrth lwytho\'r ffeiliau i fyny',
+		selectZipFile: 'Dewiswch ffeil zip uSync',
+		viewError: 'Gweld y gwall',
+		findOutMore: 'Dysgu mwy',
 
 		itemTypeILanguage: 'Iaith',
 		itemTypeIDictionaryItem: 'Eitem geiriadur',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Grwpiau trinwyr y gellir eu gweld/defnyddio ar y dangosfwrdd',
 
 		failOnMissingParent: 'Methu os yw\'r rhiant ar goll',
-		failOnMissingParentDesc: 'Methu os yw\'r rhiant ar goll',
+		failOnMissingParentDesc: `Methu mewnforio eitem pan fo'i heitem rhiant ar goll`,
 
 		currentHandlerSet: 'Set Gyfredol',
 

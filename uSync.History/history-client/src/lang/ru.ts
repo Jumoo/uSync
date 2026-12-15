@@ -4,5 +4,7 @@ export default {
     clearWarning: "Все данные истории uSync будут удалены.",
     empty: "Вы ещё ничего не синхронизировали",
     disabled: "История uSync отключена",
+    method: "Способ",
+    changes: "Изменения",
   },
 };

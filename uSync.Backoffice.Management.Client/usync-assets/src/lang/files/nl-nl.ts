@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync voert dit proces op de achtergrond uit. Als u van deze pagina navigeert, blijft het doorlopen.',
 
+		dismissBackgroundRun: 'Draait het niet echt? Deze weergave resetten',
+
 		connectionLost:
 			'De verbinding met de server is verbroken. Het proces blijft op de achtergrond draaien, maar u ziet hier geen updates.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Actie',
 		changeItem: 'Item',
-		changeDiffrence: 'Verschil',
+		changeDifference: 'Verschil',
 
 		changeProperty: 'Eigenschap',
 		changeRawXml: 'Ruwe XML',
@@ -168,8 +170,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(In de volledige uSync-release zal de conversie hier plaatsvinden.)</em></p>`,
 
-		legacyCopy: `<h4>Kopiëren naar uSync/v14</h4>
-					<p>U kunt uw %0%-map kopiëren naar de ~/uSync/v14-map<br />en een import uitvoeren.</p>
+		legacyCopy: `<h4>Kopiëren naar %1%</h4>
+					<p>U kunt uw %0%-map kopiëren naar de %1%-map<br />en een import uitvoeren.</p>
 					<p>Als er niets geconverteerd hoeft te worden, zou alles correct moeten importeren.</p>
 					<p><strong>Verwijder of hernoem de %0%-map om deze popup te voorkomen</strong></p>`,
 
@@ -192,12 +194,28 @@ export default {
 		legacyIgnoreContent:
 			'Weet u zeker dat u de bestanden in de verouderde uSync-map wilt negeren?',
 
+		legacyHeadline: 'Verouderde uSync-map gevonden',
+		legacyFilesHeadline: 'Verouderde uSync-bestanden gevonden',
+		legacyFound: 'uSync heeft een oude uSync-map gevonden op <strong>%0%</strong>. Waarschijnlijk moet de inhoud op de een of andere manier geconverteerd worden.',
+		legacyObsoleteHeadline: 'Verouderde gegevenstypen',
+		legacyObsoleteIntro: 'De volgende gegevenstypen, gevonden in de verouderde map, worden niet meer ondersteund in Umbraco 14+ en moeten geconverteerd worden.',
+		legacyConvert: 'U kunt deze gegevenstypen converteren met <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'v%0%-map overschrijven',
+		legacyOverwriteDesc: 'Kopieer de inhoud van de verouderde map naar de nieuwe %0%-map',
+		legacyCopyConfirm: 'Kopiëren',
+		legacyIgnore: 'Verouderde map negeren',
+		legacyIgnoreDesc: 'Negeer de verouderde map en ga verder',
+		legacyIgnoreConfirm: 'Negeren',
+
 		errorHeader:
 			'Dit item heeft een fout ondervonden tijdens het proces. De details staan hieronder:',
 
 		uploadIntro: 'Selecteer een zip-bestand met uSync-bestanden die u wilt uploaden',
 		uploadSuccess: 'De bestanden zijn geüpload en uitgepakt naar de uSync-map',
 		uploadError: 'Er is een fout opgetreden bij het uploaden van de bestanden',
+		selectZipFile: 'Selecteer uSync-zipbestand',
+		viewError: 'Fout bekijken',
+		findOutMore: 'Meer informatie',
 
 		itemTypeILanguage: 'Taal',
 		itemTypeIDictionaryItem: 'Woordenboekitem',
@@ -265,7 +283,7 @@ export default {
 		uiEnabledGroupsDesc: 'Handlergroepen die zichtbaar/bruikbaar zijn op het dashboard',
 
 		failOnMissingParent: 'Fout bij ontbrekend bovenliggend item',
-		failOnMissingParentDesc: 'Fout bij ontbrekend bovenliggend item',
+		failOnMissingParentDesc: 'Laat de import van een item mislukken als het bovenliggende item ontbreekt',
 
 		currentHandlerSet: 'Huidige set',
 

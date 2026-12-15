@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync sta eseguendo questo processo in background: se lasci questa pagina continuerà a essere eseguito.',
 
+		dismissBackgroundRun: 'Non è in esecuzione? Reimposta questa vista',
+
 		connectionLost:
 			'la connessione al server è stata persa: il processo continuerà in background, ma qui non vedrai aggiornamenti.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Azione',
 		changeItem: 'Elemento',
-		changeDiffrence: 'Differenza',
+		changeDifference: 'Differenza',
 
 		changeProperty: 'Proprietà',
 		changeRawXml: 'XML grezzo',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(Nella versione completa di uSync la conversione avverrà qui.)</em></p>`,
 
-		legacyCopy: `<h4>Copia in uSync/v14</h4>
-					<p>Puoi copiare la cartella %0% nella cartella ~/uSync/v14<br />ed eseguire un'importazione.</p>
+		legacyCopy: `<h4>Copia in %1%</h4>
+					<p>Puoi copiare la cartella %0% nella cartella %1%<br />ed eseguire un'importazione.</p>
 					<p>Se non c'è nulla da convertire, tutto dovrebbe essere importato.</p>
 					<p><strong>Rimuovi o rinomina la cartella %0% per non mostrare più questo popup</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Sei sicuro di voler ignorare i file nella cartella uSync legacy?',
 
+		legacyHeadline: 'Rilevata cartella uSync legacy',
+		legacyFilesHeadline: 'Rilevati file uSync legacy',
+		legacyFound: 'uSync ha trovato una vecchia cartella uSync in <strong>%0%</strong>. È probabile che il contenuto debba essere convertito in qualche modo.',
+		legacyObsoleteHeadline: 'Tipi di dato obsoleti',
+		legacyObsoleteIntro: 'I seguenti tipi di dato, trovati nella cartella legacy, non sono più supportati in Umbraco 14+ e dovranno essere convertiti.',
+		legacyConvert: 'Puoi convertire questi tipi di dato con <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Sovrascrivi la cartella v%0%',
+		legacyOverwriteDesc: 'Copia il contenuto della cartella legacy nella nuova cartella %0%',
+		legacyCopyConfirm: 'Copia',
+		legacyIgnore: 'Ignora la cartella legacy',
+		legacyIgnoreDesc: 'Ignora la cartella legacy e continua',
+		legacyIgnoreConfirm: 'Ignora',
+
 		errorHeader:
 			'Si è verificato un errore durante l\'elaborazione di questo elemento, i dettagli sono riportati di seguito:',
 
 		uploadIntro: 'Seleziona un file zip contenente i file uSync da caricare',
 		uploadSuccess: 'I file sono stati caricati ed estratti nella cartella uSync',
 		uploadError: 'Si è verificato un errore durante il caricamento dei file',
+		selectZipFile: 'Seleziona il file zip di uSync',
+		viewError: 'Visualizza errore',
+		findOutMore: 'Scopri di più',
 
 		itemTypeILanguage: 'Lingua',
 		itemTypeIDictionaryItem: 'Voce di dizionario',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Gruppi di handler visibili/utilizzabili nella dashboard',
 
 		failOnMissingParent: 'Errore se manca il genitore',
-		failOnMissingParentDesc: 'Errore se manca il genitore',
+		failOnMissingParentDesc: `Interrompi l'importazione di un elemento quando manca il suo elemento padre`,
 
 		currentHandlerSet: 'Set attuale',
 

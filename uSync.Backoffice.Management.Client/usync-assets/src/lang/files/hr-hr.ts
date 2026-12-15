@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync izvodi ovaj proces u pozadini; ako napustite ovu stranicu, nastavit će se izvoditi.',
 
+		dismissBackgroundRun: 'Ne izvodi se zapravo? Poništi ovaj prikaz',
+
 		connectionLost:
 			'veza s poslužiteljem je izgubljena; proces će se nastaviti izvoditi u pozadini, ali ovdje nećete vidjeti ažuriranja.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Radnja',
 		changeItem: 'Stavka',
-		changeDiffrence: 'Razlika',
+		changeDifference: 'Razlika',
 
 		changeProperty: 'Svojstvo',
 		changeRawXml: 'Izvorni XML',
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(U punom izdanju uSync-a pretvorba će se odvijati ovdje.)</em></p>`,
 
-		legacyCopy: `<h4>Kopiraj u uSync/v14</h4>
-					<p>Možete kopirati svoju mapu %0% u mapu ~/uSync/v14<br />i pokrenuti uvoz.</p>
+		legacyCopy: `<h4>Kopiraj u %1%</h4>
+					<p>Možete kopirati svoju mapu %0% u mapu %1%<br />i pokrenuti uvoz.</p>
 					<p>Ako ništa ne treba pretvarati, sve bi se trebalo uvesti.</p>
-					<p><strong>Uklonite ili preimenujte mapu %0% kako se ovaj	skočni prozor ne bi prikazivao</strong></p>`,
+					<p><strong>Uklonite ili preimenujte mapu %0% kako se ovaj skočni prozor ne bi prikazivao</strong></p>`,
 
 		hmacMismatch: `<h4>Neusklađenost HMAC-a <uui-icon name="alert"></uui-icon></h4>
 			<p>Čini se da postavka <code>Imaging:HMAC</code> korištena za generiranje datoteka u uSync mapi ne odgovara trenutnoj postavci ove stranice.</p>
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Jeste li sigurni da želite zanemariti datoteke u staroj uSync mapi?',
 
+		legacyHeadline: 'Otkrivena stara uSync mapa',
+		legacyFilesHeadline: 'Otkrivene stare uSync datoteke',
+		legacyFound: 'uSync je pronašao staru uSync mapu na <strong>%0%</strong>. Vjerojatno će sadržaj trebati na neki način pretvoriti.',
+		legacyObsoleteHeadline: 'Zastarjele vrste podataka',
+		legacyObsoleteIntro: 'Sljedeće vrste podataka, pronađene u staroj mapi, više nisu podržane u Umbraco 14+ i morat će se pretvoriti.',
+		legacyConvert: 'Ove vrste podataka možete pretvoriti pomoću <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Prepiši mapu v%0%',
+		legacyOverwriteDesc: 'Kopiraj sadržaj stare mape u novu mapu %0%',
+		legacyCopyConfirm: 'Kopiraj',
+		legacyIgnore: 'Zanemari staru mapu',
+		legacyIgnoreDesc: 'Zanemari staru mapu i nastavi',
+		legacyIgnoreConfirm: 'Zanemari',
+
 		errorHeader:
 			'Kod ove stavke došlo je do pogreške tijekom procesa, pojedinosti su u nastavku:',
 
 		uploadIntro: 'Odaberite zip datoteku s uSync datotekama koje želite prenijeti',
 		uploadSuccess: 'Datoteke su prenesene i raspakirane u uSync mapu',
 		uploadError: 'Došlo je do pogreške pri prijenosu datoteka',
+		selectZipFile: 'Odaberite uSync zip datoteku',
+		viewError: 'Prikaži pogrešku',
+		findOutMore: 'Saznajte više',
 
 		itemTypeILanguage: 'Jezik',
 		itemTypeIDictionaryItem: 'Stavka rječnika',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Grupe rukovatelja koje se mogu vidjeti/koristiti na nadzornoj ploči',
 
 		failOnMissingParent: 'Neuspjeh ako nedostaje roditelj',
-		failOnMissingParentDesc: 'Neuspjeh ako nedostaje roditelj',
+		failOnMissingParentDesc: 'Prekini uvoz stavke kada nedostaje njezina roditeljska stavka',
 
 		currentHandlerSet: 'Trenutni skup',
 

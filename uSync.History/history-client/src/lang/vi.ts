@@ -4,5 +4,7 @@ export default {
     clearWarning: "Thao tác này sẽ xóa toàn bộ dữ liệu lịch sử uSync.",
     empty: "Bạn chưa đồng bộ gì cả",
     disabled: "Lịch sử uSync đã bị tắt",
+    method: "Phương thức",
+    changes: "Thay đổi",
   },
 };

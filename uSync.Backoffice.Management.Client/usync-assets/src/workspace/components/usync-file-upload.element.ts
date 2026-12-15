@@ -87,7 +87,7 @@ export class uSyncFileUploadElement extends UmbLitElement {
 		return html`
 			<div class="upload-box">
 				<usync-upload-file-picker
-					label="Select uSync Zip file"
+					label=${this.localize.termOrDefault('uSync_selectZipFile', 'Select uSync zip file')}
 					@change=${this.#onFileChange}></usync-upload-file-picker>
 			</div>
 		`;
@@ -100,7 +100,7 @@ export class uSyncFileUploadElement extends UmbLitElement {
 			type="button"
 			look="primary"
 			@click="${this.#onUpload}"
-			label="Upload"
+			label=${this.localize.term('general_upload')}
 			.state=${this.buttonState}></uui-button>`;
 	}
 

@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync kører denne proces i baggrunden. Hvis du navigerer væk fra denne side, vil den fortsætte med at køre.',
 
+		dismissBackgroundRun: 'Kører den ikke rigtigt? Nulstil denne visning',
+
 		connectionLost:
 			'Forbindelsen til serveren er gået tabt. Processen vil fortsætte med at køre i baggrunden, men du vil ikke se opdateringer her.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Handling',
 		changeItem: 'Element',
-		changeDiffrence: 'Forskel',
+		changeDifference: 'Forskel',
 
 		changeProperty: 'Egenskab',
 		changeRawXml: 'Rå XML',
@@ -168,8 +170,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(I den fulde uSync-udgivelse vil konvertering ske her.)</em></p>`,
 
-		legacyCopy: `<h4>Kopiér til uSync/v14</h4>
-					<p>Du kan kopiere din %0%-mappe til ~/uSync/v14-mappen<br />og køre en import.</p>
+		legacyCopy: `<h4>Kopiér til %1%</h4>
+					<p>Du kan kopiere din %0%-mappe til %1%-mappen<br />og køre en import.</p>
 					<p>Hvis intet skal konverteres, bør alt importeres korrekt.</p>
 					<p><strong>Fjern eller omdøb %0%-mappen for at forhindre denne popup</strong></p>`,
 
@@ -192,12 +194,28 @@ export default {
 		legacyIgnoreContent:
 			'Er du sikker på, at du vil ignorere filerne i den ældre uSync-mappe?',
 
+		legacyHeadline: 'Ældre uSync-mappe fundet',
+		legacyFilesHeadline: 'Ældre uSync-filer fundet',
+		legacyFound: 'uSync har fundet en ældre uSync-mappe på <strong>%0%</strong>. Det er sandsynligt, at indholdet skal konverteres på en eller anden måde.',
+		legacyObsoleteHeadline: 'Forældede datatyper',
+		legacyObsoleteIntro: 'Følgende datatyper - fundet i den ældre mappe - understøttes ikke længere i Umbraco 14+ og skal konverteres.',
+		legacyConvert: 'Du kan konvertere disse datatyper ved hjælp af <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Overskriv v%0%-mappen',
+		legacyOverwriteDesc: 'Kopiér indholdet af den ældre mappe til den nye %0%-mappe',
+		legacyCopyConfirm: 'Kopiér',
+		legacyIgnore: 'Ignorer ældre mappe',
+		legacyIgnoreDesc: 'Ignorer den ældre mappe og fortsæt',
+		legacyIgnoreConfirm: 'Ignorer',
+
 		errorHeader:
 			'Dette element stødte på en fejl under processen. Detaljerne er nedenfor:',
 
 		uploadIntro: 'Vælg en zip-fil med uSync-filer, som du vil uploade',
 		uploadSuccess: 'Filerne er blevet uploadet og udtrukket til uSync-mappen',
 		uploadError: 'Der opstod en fejl ved upload af filerne',
+		selectZipFile: 'Vælg uSync-zip-fil',
+		viewError: 'Vis fejl',
+		findOutMore: 'Læs mere',
 
 		itemTypeILanguage: 'Sprog',
 		itemTypeIDictionaryItem: 'Ordbogselement',
@@ -265,7 +283,7 @@ export default {
 		uiEnabledGroupsDesc: 'Handlergrupper, der kan ses/bruges på dashboardet',
 
 		failOnMissingParent: 'Fejl ved manglende overordnet',
-		failOnMissingParentDesc: 'Fejl ved manglende overordnet element',
+		failOnMissingParentDesc: 'Lad importen af et element fejle, når dets overordnede element mangler',
 
 		currentHandlerSet: 'Aktuelt sæt',
 

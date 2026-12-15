@@ -45,7 +45,7 @@ export class SyncLegacyFilesElement extends UmbLitElement {
 				headline: this.localize.termOrDefault('uSync_legacyCopyTitle', 'Overwrite files', this._legacy?.latestVersion),
 				content: html`${this.localize.termOrDefault('uSync_legacyCopyContent', 'Are you sure you want to overwrite the contents of the folder with the legacy uSync folder files?', this._legacy?.latestFolder)}`,
 				color: 'danger',
-				confirmLabel: 'Copy',
+				confirmLabel: this.localize.termOrDefault('uSync_legacyCopyConfirm', 'Copy'),
 			},
 		});
 
@@ -67,7 +67,7 @@ export class SyncLegacyFilesElement extends UmbLitElement {
 				headline: this.localize.termOrDefault('uSync_legacyIgnoreTitle', 'Ignore legacy files'),
 				content: html`${this.localize.termOrDefault('uSync_legacyIgnoreContent', 'Are you sure you want to ignore the files in the legacy uSync folder?')}`,
 				color: 'danger',
-				confirmLabel: 'Ignore',
+				confirmLabel: this.localize.termOrDefault('uSync_legacyIgnoreConfirm', 'Ignore'),
 			},
 		});
 
@@ -89,11 +89,12 @@ export class SyncLegacyFilesElement extends UmbLitElement {
 	}
 
 	renderLegacyNote() {
-		return html` <uui-box headline="Legacy uSync files detected">
+		return html` <uui-box
+			headline=${this.localize.termOrDefault('uSync_legacyFilesHeadline', 'Legacy uSync files detected')}>
 			<p>
-				uSync has found an old uSync folder at
-				<strong>${this._legacy?.legacyFolder ?? ''}</strong>. It is likely that the
-				content will need converting in some way.
+				<umb-localize key="uSync_legacyFound" .args=${[this._legacy?.legacyFolder ?? '']}
+					>uSync has found an old uSync folder</umb-localize
+				>
 			</p>
 			${this.renderLegacyTypes(this._legacy?.legacyTypes)}
 		</uui-box>`;
@@ -110,19 +111,22 @@ export class SyncLegacyFilesElement extends UmbLitElement {
 
 		return html`
 			<div>
-				<h3>Obsolete DataTypes</h3>
+				<h3>
+					${this.localize.termOrDefault('uSync_legacyObsoleteHeadline', 'Obsolete DataTypes')}
+				</h3>
 				<p>
-					The following DataTypes - found in the legacy folder - are no longer supported
-					in Umbraco 14+ and will need to be converted.
+					${this.localize.termOrDefault(
+						'uSync_legacyObsoleteIntro',
+						'The following DataTypes - found in the legacy folder - are no longer supported in Umbraco 14+ and will need to be converted.',
+					)}
 				</p>
 				<ul>
 					${legacyTypeHtml}
 				</ul>
 				<p>
-					You can convert these DataTypes using
-					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank"
-						>uSync.Migrations</a
-					><br />
+					<umb-localize key="uSync_legacyConvert"
+						>You can convert these DataTypes using uSync.Migrations</umb-localize
+					>
 				</p>
 			</div>
 		`;
@@ -134,15 +138,20 @@ export class SyncLegacyFilesElement extends UmbLitElement {
 				<uui-box>
 					<div class="actions">
 						<uui-button
-							label="copy"
+							label=${this.localize.termOrDefault(
+								'uSync_legacyOverwrite',
+								'Overwrite folder',
+								this._legacy?.latestVersion,
+							)}
 							color="positive"
 							look="primary"
-							@click=${this.#onCopy}
-							>Overwrite v${this._legacy?.latestVersion} folder</uui-button
-						>
+							@click=${this.#onCopy}></uui-button>
 						<p>
-							Copy the contents of the legacy folder to the new
-							${this._legacy?.latestFolder} folder
+							${this.localize.termOrDefault(
+								'uSync_legacyOverwriteDesc',
+								'Copy the contents of the legacy folder to the new folder',
+								this._legacy?.latestFolder,
+							)}
 						</p>
 					</div>
 				</uui-box>
@@ -150,13 +159,16 @@ export class SyncLegacyFilesElement extends UmbLitElement {
 				<uui-box>
 					<div class="actions">
 						<uui-button
-							label="ignore"
+							label=${this.localize.termOrDefault('uSync_legacyIgnore', 'Ignore legacy folder')}
 							color="warning"
 							look="primary"
-							@click=${this.#onIgnore}
-							>Ignore legacy folder</uui-button
-						>
-						<p>Ignore the legacy folder and continue</p>
+							@click=${this.#onIgnore}></uui-button>
+						<p>
+							${this.localize.termOrDefault(
+								'uSync_legacyIgnoreDesc',
+								'Ignore the legacy folder and continue',
+							)}
+						</p>
 					</div>
 				</uui-box>
 			</div>

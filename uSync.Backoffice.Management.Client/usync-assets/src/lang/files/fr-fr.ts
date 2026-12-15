@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync exécute ce processus en arrière-plan. Si vous quittez cette page, il continuera de fonctionner.',
 
+		dismissBackgroundRun: 'Pas vraiment en cours ? Réinitialiser cette vue',
+
 		connectionLost:
 			'La connexion au serveur a été perdue. Le processus continuera de s\'exécuter en arrière-plan, mais vous ne verrez pas les mises à jour ici.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Action',
 		changeItem: 'Élément',
-		changeDiffrence: 'Différence',
+		changeDifference: 'Différence',
 
 		changeProperty: 'Propriété',
 		changeRawXml: 'XML brut',
@@ -168,8 +170,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(Dans la version complète d'uSync, la conversion se fera ici.)</em></p>`,
 
-		legacyCopy: `<h4>Copier vers uSync/v14</h4>
-					<p>Vous pouvez copier votre dossier %0% vers le dossier ~/uSync/v14<br />et exécuter une importation.</p>
+		legacyCopy: `<h4>Copier vers %1%</h4>
+					<p>Vous pouvez copier votre dossier %0% vers le dossier %1%<br />et exécuter une importation.</p>
 					<p>Si rien ne nécessite de conversion, tout devrait s'importer correctement.</p>
 					<p><strong>Supprimez ou renommez le dossier %0% pour éviter cette popup</strong></p>`,
 
@@ -192,12 +194,28 @@ export default {
 		legacyIgnoreContent:
 			'Êtes-vous sûr de vouloir ignorer les fichiers dans le dossier uSync hérité ?',
 
+		legacyHeadline: 'Dossier uSync hérité détecté',
+		legacyFilesHeadline: 'Fichiers uSync hérités détectés',
+		legacyFound: `uSync a trouvé un ancien dossier uSync à <strong>%0%</strong>. Il est probable que le contenu devra être converti d'une façon ou d'une autre.`,
+		legacyObsoleteHeadline: 'Types de données obsolètes',
+		legacyObsoleteIntro: 'Les types de données suivants, trouvés dans le dossier hérité, ne sont plus pris en charge dans Umbraco 14+ et devront être convertis.',
+		legacyConvert: 'Vous pouvez convertir ces types de données en utilisant <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Écraser le dossier v%0%',
+		legacyOverwriteDesc: 'Copier le contenu du dossier hérité dans le nouveau dossier %0%',
+		legacyCopyConfirm: 'Copier',
+		legacyIgnore: 'Ignorer le dossier hérité',
+		legacyIgnoreDesc: 'Ignorer le dossier hérité et continuer',
+		legacyIgnoreConfirm: 'Ignorer',
+
 		errorHeader:
 			'Cet élément a rencontré une erreur lors du processus. Les détails sont ci-dessous :',
 
 		uploadIntro: 'Sélectionnez un fichier zip contenant les fichiers uSync que vous souhaitez télécharger',
 		uploadSuccess: 'Les fichiers ont été téléchargés et extraits dans le dossier uSync',
 		uploadError: 'Une erreur s\'est produite lors du téléchargement des fichiers',
+		selectZipFile: 'Sélectionner un fichier zip uSync',
+		viewError: `Voir l'erreur`,
+		findOutMore: 'En savoir plus',
 
 		itemTypeILanguage: 'Langue',
 		itemTypeIDictionaryItem: 'Élément de dictionnaire',
@@ -265,7 +283,7 @@ export default {
 		uiEnabledGroupsDesc: 'Groupes de gestionnaires visibles/utilisables sur le tableau de bord',
 
 		failOnMissingParent: 'Échec si parent manquant',
-		failOnMissingParentDesc: 'Échec si l\'élément parent est manquant',
+		failOnMissingParentDesc: `Faire échouer l'import d'un élément lorsque son élément parent est manquant`,
 
 		currentHandlerSet: 'Ensemble actuel',
 

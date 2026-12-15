@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'يشغّل uSync هذه العملية في الخلفية، وستستمر في العمل إذا غادرت هذه الصفحة.',
 
+		dismissBackgroundRun: 'لا يعمل فعلاً؟ أعد تعيين هذا العرض',
+
 		connectionLost:
 			'انقطع الاتصال بالخادم، ستستمر العملية في العمل في الخلفية لكنك لن ترى التحديثات هنا.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'الإجراء',
 		changeItem: 'العنصر',
-		changeDiffrence: 'الفرق',
+		changeDifference: 'الفرق',
 
 		changeProperty: 'الخاصية',
 		changeRawXml: 'XML الخام',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(في إصدار uSync الكامل سيتم التحويل هنا.)</em></p>`,
 
-		legacyCopy: `<h4>نسخ إلى uSync/v14</h4>
-					<p>يمكنك نسخ مجلد %0% إلى المجلد ~/uSync/v14<br />وتشغيل عملية استيراد.</p>
+		legacyCopy: `<h4>نسخ إلى %1%</h4>
+					<p>يمكنك نسخ مجلد %0% إلى المجلد %1%<br />وتشغيل عملية استيراد.</p>
 					<p>إذا لم يكن هناك ما يحتاج إلى تحويل، فيجب أن يتم استيراد كل شيء.</p>
 					<p><strong>احذف مجلد %0% أو أعد تسميته لمنع ظهور هذه النافذة</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'هل أنت متأكد من أنك تريد تجاهل الملفات الموجودة في مجلد uSync القديم؟',
 
+		legacyHeadline: 'تم اكتشاف مجلد uSync قديم',
+		legacyFilesHeadline: 'تم اكتشاف ملفات uSync قديمة',
+		legacyFound: 'عثر uSync على مجلد uSync قديم في <strong>%0%</strong>. من المرجح أن المحتوى سيحتاج إلى تحويل بطريقة ما.',
+		legacyObsoleteHeadline: 'أنواع بيانات متقادمة',
+		legacyObsoleteIntro: 'أنواع البيانات التالية - الموجودة في المجلد القديم - لم تعد مدعومة في Umbraco 14+ وستحتاج إلى تحويل.',
+		legacyConvert: 'يمكنك تحويل أنواع البيانات هذه باستخدام <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'استبدال مجلد v%0%',
+		legacyOverwriteDesc: 'نسخ محتويات المجلد القديم إلى المجلد الجديد %0%',
+		legacyCopyConfirm: 'نسخ',
+		legacyIgnore: 'تجاهل المجلد القديم',
+		legacyIgnoreDesc: 'تجاهل المجلد القديم والمتابعة',
+		legacyIgnoreConfirm: 'تجاهل',
+
 		errorHeader:
 			'واجه هذا العنصر خطأً أثناء العملية، التفاصيل أدناه:',
 
 		uploadIntro: 'اختر ملف zip يحتوي على ملفات uSync التي تريد رفعها',
 		uploadSuccess: 'تم رفع الملفات واستخراجها إلى مجلد uSync',
 		uploadError: 'حدث خطأ أثناء رفع الملفات',
+		selectZipFile: 'اختر ملف zip لـ uSync',
+		viewError: 'عرض الخطأ',
+		findOutMore: 'معرفة المزيد',
 
 		itemTypeILanguage: 'اللغة',
 		itemTypeIDictionaryItem: 'عنصر القاموس',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'مجموعات المعالجات التي يمكن رؤيتها/استخدامها في لوحة التحكم',
 
 		failOnMissingParent: 'الفشل عند فقدان الأصل',
-		failOnMissingParentDesc: 'الفشل عند فقدان الأصل',
+		failOnMissingParentDesc: 'إفشال استيراد العنصر عندما يكون العنصر الأصل مفقوداً',
 
 		currentHandlerSet: 'المجموعة الحالية',
 

@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync 正在后台运行此过程，即使离开此页面，它也会继续运行。',
 
+		dismissBackgroundRun: '实际上没有在运行？重置此视图',
+
 		connectionLost:
 			'与服务器的连接已断开，过程将在后台继续运行，但此处不会显示更新。',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: '操作',
 		changeItem: '项目',
-		changeDiffrence: '差异',
+		changeDifference: '差异',
 
 		changeProperty: '属性',
 		changeRawXml: '原始 XML',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>（在完整版 uSync 中，转换将在此处进行。）</em></p>`,
 
-		legacyCopy: `<h4>复制到 uSync/v14</h4>
-					<p>您可以将 %0% 文件夹复制到 ~/uSync/v14 文件夹<br />然后运行导入。</p>
+		legacyCopy: `<h4>复制到 %1%</h4>
+					<p>您可以将 %0% 文件夹复制到 %1% 文件夹<br />然后运行导入。</p>
 					<p>如果没有需要转换的内容，所有项目都应能导入。</p>
 					<p><strong>删除或重命名 %0% 文件夹，以免再次出现此弹窗</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'确定要忽略旧版 uSync 文件夹中的文件吗？',
 
+		legacyHeadline: '检测到旧版 uSync 文件夹',
+		legacyFilesHeadline: '检测到旧版 uSync 文件',
+		legacyFound: 'uSync 在 <strong>%0%</strong> 发现了旧版 uSync 文件夹。其中的内容很可能需要进行某种转换。',
+		legacyObsoleteHeadline: '已过时的数据类型',
+		legacyObsoleteIntro: '以下在旧版文件夹中找到的数据类型在 Umbraco 14+ 中已不再受支持，需要进行转换。',
+		legacyConvert: '您可以使用 <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a> 转换这些数据类型',
+		legacyOverwrite: '覆盖 v%0% 文件夹',
+		legacyOverwriteDesc: '将旧版文件夹的内容复制到新的 %0% 文件夹',
+		legacyCopyConfirm: '复制',
+		legacyIgnore: '忽略旧版文件夹',
+		legacyIgnoreDesc: '忽略旧版文件夹并继续',
+		legacyIgnoreConfirm: '忽略',
+
 		errorHeader:
 			'此项目在处理过程中出错，详情如下：',
 
 		uploadIntro: '选择一个包含要上传的 uSync 文件的 zip 文件',
 		uploadSuccess: '文件已上传并解压到 uSync 文件夹',
 		uploadError: '上传文件时出错',
+		selectZipFile: '选择 uSync zip 文件',
+		viewError: '查看错误',
+		findOutMore: '了解详情',
 
 		itemTypeILanguage: '语言',
 		itemTypeIDictionaryItem: '字典项',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: '可在仪表板上查看/使用的处理程序组',
 
 		failOnMissingParent: '缺少父级时失败',
-		failOnMissingParentDesc: '缺少父级时失败',
+		failOnMissingParentDesc: '当项目的父项目缺失时，使该项目导入失败',
 
 		currentHandlerSet: '当前集',
 

@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync はこの処理をバックグラウンドで実行しています。このページから移動しても処理は続行されます。',
 
+		dismissBackgroundRun: '実際には実行されていませんか？この表示をリセット',
+
 		connectionLost:
 			'サーバーとの接続が切断されました。処理はバックグラウンドで続行されますが、ここに更新は表示されません。',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'アクション',
 		changeItem: '項目',
-		changeDiffrence: '相違点',
+		changeDifference: '相違点',
 
 		changeProperty: 'プロパティ',
 		changeRawXml: 'XML (生データ)',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a> を使って変換できます<br />
 					<em>(uSync のフルリリースでは、ここで変換が行われます。)</em></p>`,
 
-		legacyCopy: `<h4>uSync/v14 にコピー</h4>
-					<p>%0% フォルダーを ~/uSync/v14 フォルダーにコピーして<br />インポートを実行できます。</p>
+		legacyCopy: `<h4>%1% にコピー</h4>
+					<p>%0% フォルダーを %1% フォルダーにコピーして<br />インポートを実行できます。</p>
 					<p>変換が必要なものがなければ、すべてインポートされるはずです。</p>
 					<p><strong>このポップアップを表示しないようにするには、%0% フォルダーを削除するか名前を変更してください</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'旧 uSync フォルダー内のファイルを無視してもよろしいですか？',
 
+		legacyHeadline: '旧バージョンの uSync フォルダーを検出しました',
+		legacyFilesHeadline: '旧バージョンの uSync ファイルを検出しました',
+		legacyFound: 'uSync は <strong>%0%</strong> に旧バージョンの uSync フォルダーを検出しました。中のコンテンツは何らかの変換が必要になる可能性があります。',
+		legacyObsoleteHeadline: '廃止されたデータ型',
+		legacyObsoleteIntro: '旧フォルダー内で見つかった次のデータ型は Umbraco 14 以降ではサポートされていないため、変換が必要です。',
+		legacyConvert: 'これらのデータ型は <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a> を使って変換できます',
+		legacyOverwrite: 'v%0% フォルダーを上書き',
+		legacyOverwriteDesc: '旧フォルダーの内容を新しい %0% フォルダーにコピーします',
+		legacyCopyConfirm: 'コピー',
+		legacyIgnore: '旧フォルダーを無視',
+		legacyIgnoreDesc: '旧フォルダーを無視して続行します',
+		legacyIgnoreConfirm: '無視',
+
 		errorHeader:
 			'この項目の処理中にエラーが発生しました。詳細は以下のとおりです:',
 
 		uploadIntro: 'アップロードする uSync ファイルを含む zip ファイルを選択してください',
 		uploadSuccess: 'ファイルはアップロードされ、uSync フォルダーに展開されました',
 		uploadError: 'ファイルのアップロード中にエラーが発生しました',
+		selectZipFile: 'uSync の zip ファイルを選択',
+		viewError: 'エラーを表示',
+		findOutMore: '詳細を見る',
 
 		itemTypeILanguage: '言語',
 		itemTypeIDictionaryItem: 'ディクショナリ項目',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'ダッシュボードで表示・使用できるハンドラーグループ',
 
 		failOnMissingParent: '親がない場合は失敗',
-		failOnMissingParentDesc: '親がない場合は失敗',
+		failOnMissingParentDesc: '親アイテムがない場合、アイテムのインポートを失敗させます',
 
 		currentHandlerSet: '現在のセット',
 

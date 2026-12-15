@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync 正在背景執行此程序，即使離開此頁面，程序仍會繼續執行。',
 
+		dismissBackgroundRun: '實際上沒有在執行？重設此檢視',
+
 		connectionLost:
 			'與伺服器的連線已中斷，程序會在背景繼續執行，但這裡將不會顯示更新。',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: '動作',
 		changeItem: '項目',
-		changeDiffrence: '差異',
+		changeDifference: '差異',
 
 		changeProperty: '屬性',
 		changeRawXml: '原始 XML',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>（在完整版 uSync 中，轉換會在這裡進行。）</em></p>`,
 
-		legacyCopy: `<h4>複製到 uSync/v14</h4>
-					<p>您可以將 %0% 資料夾複製到 ~/uSync/v14 資料夾<br />然後執行匯入。</p>
+		legacyCopy: `<h4>複製到 %1%</h4>
+					<p>您可以將 %0% 資料夾複製到 %1% 資料夾<br />然後執行匯入。</p>
 					<p>如果沒有需要轉換的內容，所有項目應該都能匯入。</p>
 					<p><strong>移除或重新命名 %0% 資料夾，以免再次出現此快顯視窗</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'確定要忽略舊版 uSync 資料夾中的檔案嗎？',
 
+		legacyHeadline: '偵測到舊版 uSync 資料夾',
+		legacyFilesHeadline: '偵測到舊版 uSync 檔案',
+		legacyFound: 'uSync 在 <strong>%0%</strong> 找到舊版的 uSync 資料夾。其中的內容很可能需要以某種方式轉換。',
+		legacyObsoleteHeadline: '已淘汰的資料類型',
+		legacyObsoleteIntro: '以下在舊版資料夾中找到的資料類型在 Umbraco 14+ 中已不再支援，需要進行轉換。',
+		legacyConvert: '您可以使用 <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a> 轉換這些資料類型',
+		legacyOverwrite: '覆寫 v%0% 資料夾',
+		legacyOverwriteDesc: '將舊版資料夾的內容複製到新的 %0% 資料夾',
+		legacyCopyConfirm: '複製',
+		legacyIgnore: '忽略舊版資料夾',
+		legacyIgnoreDesc: '忽略舊版資料夾並繼續',
+		legacyIgnoreConfirm: '忽略',
+
 		errorHeader:
 			'此項目在處理過程中發生錯誤，詳細資料如下：',
 
 		uploadIntro: '選擇一個包含要上傳之 uSync 檔案的 zip 檔',
 		uploadSuccess: '檔案已上傳並解壓縮至 uSync 資料夾',
 		uploadError: '上傳檔案時發生錯誤',
+		selectZipFile: '選擇 uSync zip 檔',
+		viewError: '檢視錯誤',
+		findOutMore: '深入了解',
 
 		itemTypeILanguage: '語言',
 		itemTypeIDictionaryItem: '字典項目',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: '可在儀表板上檢視/使用的處理常式群組',
 
 		failOnMissingParent: '缺少上層項目時失敗',
-		failOnMissingParentDesc: '缺少上層項目時失敗',
+		failOnMissingParentDesc: '當項目的上層項目遺失時，讓該項目匯入失敗',
 
 		currentHandlerSet: '目前的集合',
 

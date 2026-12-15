@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync מריץ את התהליך הזה ברקע, אם תעבור מהדף הזה הוא ימשיך לרוץ.',
 
+		dismissBackgroundRun: 'לא באמת פועל? אפס תצוגה זו',
+
 		connectionLost:
 			'החיבור לשרת אבד, התהליך ימשיך לרוץ ברקע אך לא תראה כאן עדכונים.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'פעולה',
 		changeItem: 'פריט',
-		changeDiffrence: 'הבדל',
+		changeDifference: 'הבדל',
 
 		changeProperty: 'מאפיין',
 		changeRawXml: 'XML גולמי',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(בגרסה המלאה של uSync ההמרה תתבצע כאן.)</em></p>`,
 
-		legacyCopy: `<h4>העתקה אל uSync/v14</h4>
-					<p>ניתן להעתיק את התיקייה %0% אל התיקייה ~/uSync/v14<br />ולהריץ ייבוא.</p>
+		legacyCopy: `<h4>העתקה אל %1%</h4>
+					<p>ניתן להעתיק את התיקייה %0% אל התיקייה %1%<br />ולהריץ ייבוא.</p>
 					<p>אם אין צורך בהמרה, הכול אמור להיות מיובא.</p>
 					<p><strong>הסר או שנה את שם התיקייה %0% כדי למנוע את החלון הזה</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'האם אתה בטוח שברצונך להתעלם מהקבצים בתיקיית uSync הישנה?',
 
+		legacyHeadline: 'זוהתה תיקיית uSync ישנה',
+		legacyFilesHeadline: 'זוהו קובצי uSync ישנים',
+		legacyFound: 'uSync מצא תיקיית uSync ישנה ב-<strong>%0%</strong>. סביר שהתוכן יצטרך המרה כלשהי.',
+		legacyObsoleteHeadline: 'סוגי מידע מיושנים',
+		legacyObsoleteIntro: 'סוגי המידע הבאים - שנמצאו בתיקייה הישנה - אינם נתמכים עוד ב-Umbraco 14+ ויהיה צורך להמיר אותם.',
+		legacyConvert: 'ניתן להמיר את סוגי המידע האלה באמצעות <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'דריסת תיקיית v%0%',
+		legacyOverwriteDesc: 'העתקת תוכן התיקייה הישנה אל התיקייה החדשה %0%',
+		legacyCopyConfirm: 'העתקה',
+		legacyIgnore: 'התעלם מהתיקייה הישנה',
+		legacyIgnoreDesc: 'התעלם מהתיקייה הישנה והמשך',
+		legacyIgnoreConfirm: 'התעלם',
+
 		errorHeader:
 			'בפריט זה אירעה שגיאה במהלך התהליך, הפרטים מופיעים למטה:',
 
 		uploadIntro: 'בחר קובץ zip המכיל את קובצי uSync שברצונך להעלות',
 		uploadSuccess: 'הקבצים הועלו וחולצו לתיקיית uSync',
 		uploadError: 'אירעה שגיאה בהעלאת הקבצים',
+		selectZipFile: 'בחר קובץ zip של uSync',
+		viewError: 'הצג שגיאה',
+		findOutMore: 'מידע נוסף',
 
 		itemTypeILanguage: 'שפה',
 		itemTypeIDictionaryItem: 'פריט מילון',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'קבוצות מטפלים שניתן לראות/להשתמש בהן בלוח הבקרה',
 
 		failOnMissingParent: 'כישלון כאשר ההורה חסר',
-		failOnMissingParentDesc: 'כישלון כאשר ההורה חסר',
+		failOnMissingParentDesc: 'הכשל את ייבוא הפריט כאשר פריט ההורה שלו חסר',
 
 		currentHandlerSet: 'הסט הנוכחי',
 

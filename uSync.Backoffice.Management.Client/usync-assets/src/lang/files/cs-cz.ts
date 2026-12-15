@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync spouští tento proces na pozadí; pokud tuto stránku opustíte, bude pokračovat.',
 
+		dismissBackgroundRun: 'Ve skutečnosti neběží? Obnovit toto zobrazení',
+
 		connectionLost:
 			'spojení se serverem bylo ztraceno; proces bude pokračovat na pozadí, ale aktualizace zde neuvidíte.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Akce',
 		changeItem: 'Položka',
-		changeDiffrence: 'Rozdíl',
+		changeDifference: 'Rozdíl',
 
 		changeProperty: 'Vlastnost',
 		changeRawXml: 'Nezpracované XML',
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(V plné verzi uSync bude převod probíhat zde.)</em></p>`,
 
-		legacyCopy: `<h4>Kopírovat do uSync/v14</h4>
-					<p>Složku %0% můžete zkopírovat do složky ~/uSync/v14<br />a spustit import.</p>
+		legacyCopy: `<h4>Kopírovat do %1%</h4>
+					<p>Složku %0% můžete zkopírovat do složky %1%<br />a spustit import.</p>
 					<p>Pokud není nutné nic převádět, mělo by se naimportovat vše.</p>
-					<p><strong>Odstraňte nebo přejmenujte složku %0%, aby se toto	okno už nezobrazovalo</strong></p>`,
+					<p><strong>Odstraňte nebo přejmenujte složku %0%, aby se toto okno už nezobrazovalo</strong></p>`,
 
 		hmacMismatch: `<h4>Neshoda HMAC <uui-icon name="alert"></uui-icon></h4>
 			<p>Zdá se, že nastavení <code>Imaging:HMAC</code> použité k vygenerování souborů ve složce uSync neodpovídá aktuálnímu nastavení tohoto webu.</p>
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Opravdu chcete ignorovat soubory ve starší složce uSync?',
 
+		legacyHeadline: 'Zjištěna starší složka uSync',
+		legacyFilesHeadline: 'Zjištěny starší soubory uSync',
+		legacyFound: 'uSync našel starší složku uSync v umístění <strong>%0%</strong>. Obsah bude pravděpodobně nutné nějakým způsobem převést.',
+		legacyObsoleteHeadline: 'Zastaralé datové typy',
+		legacyObsoleteIntro: 'Následující datové typy - nalezené ve starší složce - již nejsou v Umbraco 14+ podporovány a bude nutné je převést.',
+		legacyConvert: 'Tyto datové typy můžete převést pomocí <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Přepsat složku v%0%',
+		legacyOverwriteDesc: 'Zkopírovat obsah starší složky do nové složky %0%',
+		legacyCopyConfirm: 'Kopírovat',
+		legacyIgnore: 'Ignorovat starší složku',
+		legacyIgnoreDesc: 'Ignorovat starší složku a pokračovat',
+		legacyIgnoreConfirm: 'Ignorovat',
+
 		errorHeader:
 			'U této položky došlo během procesu k chybě, podrobnosti jsou níže:',
 
 		uploadIntro: 'Vyberte soubor zip se soubory uSync, které chcete nahrát',
 		uploadSuccess: 'Soubory byly nahrány a rozbaleny do složky uSync',
 		uploadError: 'Při nahrávání souborů došlo k chybě',
+		selectZipFile: 'Vyberte soubor zip uSync',
+		viewError: 'Zobrazit chybu',
+		findOutMore: 'Zjistit více',
 
 		itemTypeILanguage: 'Jazyk',
 		itemTypeIDictionaryItem: 'Položka slovníku',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Skupiny handlerů, které lze vidět/používat na nástěnce',
 
 		failOnMissingParent: 'Selhat při chybějící nadřazené položce',
-		failOnMissingParentDesc: 'Selhat při chybějící nadřazené položce',
+		failOnMissingParentDesc: 'Selhat při importu položky, pokud chybí její nadřazená položka',
 
 		currentHandlerSet: 'Aktuální sada',
 

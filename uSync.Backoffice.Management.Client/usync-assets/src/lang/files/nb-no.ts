@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync kjører denne prosessen i bakgrunnen. Hvis du forlater siden, fortsetter den å kjøre.',
 
+		dismissBackgroundRun: 'Kjører den egentlig ikke? Tilbakestill denne visningen',
+
 		connectionLost:
 			'forbindelsen til serveren er brutt. Prosessen fortsetter å kjøre i bakgrunnen, men du vil ikke se oppdateringer her.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Handling',
 		changeItem: 'Element',
-		changeDiffrence: 'Forskjell',
+		changeDifference: 'Forskjell',
 
 		changeProperty: 'Egenskap',
 		changeRawXml: 'Rå XML',
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(I den fullstendige uSync-versjonen skjer konverteringen her.)</em></p>`,
 
-		legacyCopy: `<h4>Kopier til uSync/v14</h4>
-					<p>Du kan kopiere mappen %0% til mappen ~/uSync/v14<br />og kjøre en import.</p>
+		legacyCopy: `<h4>Kopier til %1%</h4>
+					<p>Du kan kopiere mappen %0% til mappen %1%<br />og kjøre en import.</p>
 					<p>Hvis ingenting må konverteres, bør alt importeres.</p>
-					<p><strong>Fjern eller gi nytt navn til mappen %0% for å unngå denne	meldingen</strong></p>`,
+					<p><strong>Fjern eller gi nytt navn til mappen %0% for å unngå denne meldingen</strong></p>`,
 
 		hmacMismatch: `<h4>HMAC samsvarer ikke <uui-icon name="alert"></uui-icon></h4>
 			<p>Det ser ut til at innstillingen <code>Imaging:HMAC</code> som ble brukt til å lage filene i uSync-mappen, ikke samsvarer med gjeldende innstilling for dette nettstedet.</p>
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Er du sikker på at du vil ignorere filene i den eldre uSync-mappen?',
 
+		legacyHeadline: 'Eldre uSync-mappe funnet',
+		legacyFilesHeadline: 'Eldre uSync-filer funnet',
+		legacyFound: 'uSync har funnet en gammel uSync-mappe i <strong>%0%</strong>. Innholdet må sannsynligvis konverteres på en eller annen måte.',
+		legacyObsoleteHeadline: 'Foreldede datatyper',
+		legacyObsoleteIntro: 'Følgende datatyper, funnet i den eldre mappen, støttes ikke lenger i Umbraco 14+ og må konverteres.',
+		legacyConvert: 'Du kan konvertere disse datatypene med <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Overskriv v%0%-mappen',
+		legacyOverwriteDesc: 'Kopier innholdet i den eldre mappen til den nye %0%-mappen',
+		legacyCopyConfirm: 'Kopier',
+		legacyIgnore: 'Ignorer eldre mappe',
+		legacyIgnoreDesc: 'Ignorer den eldre mappen og fortsett',
+		legacyIgnoreConfirm: 'Ignorer',
+
 		errorHeader:
 			'Det oppstod en feil for dette elementet under prosessen. Detaljene står nedenfor:',
 
 		uploadIntro: 'Velg en zip-fil med uSync-filene du vil laste opp',
 		uploadSuccess: 'Filene er lastet opp og pakket ut i uSync-mappen',
 		uploadError: 'Det oppstod en feil under opplasting av filene',
+		selectZipFile: 'Velg uSync-zip-fil',
+		viewError: 'Vis feil',
+		findOutMore: 'Les mer',
 
 		itemTypeILanguage: 'Språk',
 		itemTypeIDictionaryItem: 'Ordbokselement',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Behandlergrupper som kan vises/brukes på dashbordet',
 
 		failOnMissingParent: 'Mislykkes hvis overordnet mangler',
-		failOnMissingParentDesc: 'Mislykkes hvis overordnet mangler',
+		failOnMissingParentDesc: 'La importen av et element mislykkes når det overordnede elementet mangler',
 
 		currentHandlerSet: 'Gjeldende sett',
 

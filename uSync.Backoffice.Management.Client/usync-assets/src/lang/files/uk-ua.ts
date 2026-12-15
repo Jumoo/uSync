@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync виконує цей процес у фоновому режимі. Якщо ви залишите цю сторінку, він продовжить роботу.',
 
+		dismissBackgroundRun: 'Насправді нічого не виконується? Скинути це подання',
+
 		connectionLost:
 			'зʼєднання з сервером втрачено. Процес продовжить роботу у фоновому режимі, але ви не бачитимете оновлень тут.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Дія',
 		changeItem: 'Елемент',
-		changeDiffrence: 'Відмінність',
+		changeDifference: 'Відмінність',
 
 		changeProperty: 'Властивість',
 		changeRawXml: 'Вихідний XML',
@@ -170,8 +172,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(У повному випуску uSync конвертація відбуватиметься тут.)</em></p>`,
 
-		legacyCopy: `<h4>Копіювати в uSync/v14</h4>
-					<p>Ви можете скопіювати папку %0% у папку ~/uSync/v14<br />і запустити імпорт.</p>
+		legacyCopy: `<h4>Копіювати в %1%</h4>
+					<p>Ви можете скопіювати папку %0% у папку %1%<br />і запустити імпорт.</p>
 					<p>Якщо нічого не потрібно конвертувати, усе має імпортуватися.</p>
 					<p><strong>Видаліть або перейменуйте папку %0%, щоб це вікно більше не зʼявлялося</strong></p>`,
 
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Ви впевнені, що хочете ігнорувати файли в застарілій папці uSync?',
 
+		legacyHeadline: 'Виявлено застарілу папку uSync',
+		legacyFilesHeadline: 'Виявлено застарілі файли uSync',
+		legacyFound: 'uSync знайшов застарілу папку uSync за шляхом <strong>%0%</strong>. Імовірно, її вміст потрібно буде певним чином конвертувати.',
+		legacyObsoleteHeadline: 'Застарілі типи даних',
+		legacyObsoleteIntro: 'Наведені нижче типи даних, знайдені в застарілій папці, більше не підтримуються в Umbraco 14+, і їх потрібно буде конвертувати.',
+		legacyConvert: 'Ви можете конвертувати ці типи даних за допомогою <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Перезаписати папку v%0%',
+		legacyOverwriteDesc: 'Скопіювати вміст застарілої папки в нову папку %0%',
+		legacyCopyConfirm: 'Копіювати',
+		legacyIgnore: 'Ігнорувати застарілу папку',
+		legacyIgnoreDesc: 'Ігнорувати застарілу папку та продовжити',
+		legacyIgnoreConfirm: 'Ігнорувати',
+
 		errorHeader:
 			'Під час обробки цього елемента сталася помилка, подробиці нижче:',
 
 		uploadIntro: 'Виберіть zip-файл із файлами uSync, який потрібно завантажити',
 		uploadSuccess: 'Файли завантажено та розпаковано в папку uSync',
 		uploadError: 'Під час завантаження файлів сталася помилка',
+		selectZipFile: 'Виберіть zip-файл uSync',
+		viewError: 'Переглянути помилку',
+		findOutMore: 'Докладніше',
 
 		itemTypeILanguage: 'Мова',
 		itemTypeIDictionaryItem: 'Елемент словника',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Групи обробників, які видно й можна використовувати на панелі',
 
 		failOnMissingParent: 'Помилка за відсутності батьківського елемента',
-		failOnMissingParentDesc: 'Помилка за відсутності батьківського елемента',
+		failOnMissingParentDesc: 'Переривати імпорт елемента, якщо відсутній його батьківський елемент',
 
 		currentHandlerSet: 'Поточний набір',
 

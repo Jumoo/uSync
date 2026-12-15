@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync izvodi ovaj proces u pozadini; ako napustite ovu stranicu, nastavit će se izvoditi.',
 
+		dismissBackgroundRun: 'Ne izvršava se zaista? Resetujte ovaj prikaz',
+
 		connectionLost:
 			'veza sa serverom je izgubljena; proces će se nastaviti izvoditi u pozadini, ali ovdje nećete vidjeti ažuriranja.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Radnja',
 		changeItem: 'Stavka',
-		changeDiffrence: 'Razlika',
+		changeDifference: 'Razlika',
 
 		changeProperty: 'Svojstvo',
 		changeRawXml: 'Izvorni XML',
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(U punom izdanju uSync-a konverzija će se odvijati ovdje.)</em></p>`,
 
-		legacyCopy: `<h4>Kopiraj u uSync/v14</h4>
-					<p>Možete kopirati svoj folder %0% u folder ~/uSync/v14<br />i pokrenuti uvoz.</p>
+		legacyCopy: `<h4>Kopiraj u %1%</h4>
+					<p>Možete kopirati svoj folder %0% u folder %1%<br />i pokrenuti uvoz.</p>
 					<p>Ako ništa ne treba konvertovati, sve bi se trebalo uvesti.</p>
-					<p><strong>Uklonite ili preimenujte folder %0% kako se ovaj	skočni prozor ne bi prikazivao</strong></p>`,
+					<p><strong>Uklonite ili preimenujte folder %0% kako se ovaj skočni prozor ne bi prikazivao</strong></p>`,
 
 		hmacMismatch: `<h4>Neusklađenost HMAC-a <uui-icon name="alert"></uui-icon></h4>
 			<p>Izgleda da postavka <code>Imaging:HMAC</code> korištena za generisanje datoteka u uSync folderu ne odgovara trenutnoj postavci ove stranice.</p>
@@ -194,12 +196,28 @@ export default {
 		legacyIgnoreContent:
 			'Jeste li sigurni da želite zanemariti datoteke u starom uSync folderu?',
 
+		legacyHeadline: 'Otkriven stari uSync folder',
+		legacyFilesHeadline: 'Otkrivene stare uSync datoteke',
+		legacyFound: 'uSync je pronašao stari uSync folder na <strong>%0%</strong>. Vjerovatno će sadržaj trebati na neki način konvertovati.',
+		legacyObsoleteHeadline: 'Zastarjeli tipovi podataka',
+		legacyObsoleteIntro: 'Sljedeći tipovi podataka - pronađeni u starom folderu - više nisu podržani u Umbracu 14+ i trebat će ih konvertovati.',
+		legacyConvert: 'Ove tipove podataka možete konvertovati pomoću <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Prepiši folder v%0%',
+		legacyOverwriteDesc: 'Kopiraj sadržaj starog foldera u novi folder %0%',
+		legacyCopyConfirm: 'Kopiraj',
+		legacyIgnore: 'Zanemari stari folder',
+		legacyIgnoreDesc: 'Zanemari stari folder i nastavi',
+		legacyIgnoreConfirm: 'Zanemari',
+
 		errorHeader:
 			'Kod ove stavke došlo je do greške tokom procesa, detalji su ispod:',
 
 		uploadIntro: 'Odaberite zip datoteku s uSync datotekama koje želite otpremiti',
 		uploadSuccess: 'Datoteke su otpremljene i raspakovane u uSync folder',
 		uploadError: 'Došlo je do greške pri otpremanju datoteka',
+		selectZipFile: 'Odaberite uSync zip datoteku',
+		viewError: 'Prikaži grešku',
+		findOutMore: 'Saznajte više',
 
 		itemTypeILanguage: 'Jezik',
 		itemTypeIDictionaryItem: 'Stavka rječnika',
@@ -267,7 +285,7 @@ export default {
 		uiEnabledGroupsDesc: 'Grupe handlera koje se mogu vidjeti/koristiti na kontrolnoj tabli',
 
 		failOnMissingParent: 'Neuspjeh ako nedostaje roditelj',
-		failOnMissingParentDesc: 'Neuspjeh ako nedostaje roditelj',
+		failOnMissingParentDesc: 'Prekini uvoz stavke kada nedostaje njena roditeljska stavka',
 
 		currentHandlerSet: 'Trenutni skup',
 
