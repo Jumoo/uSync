@@ -1,0 +1,8 @@
+export default {
+  uSyncHistory: {
+    clear: "Temizle",
+    clearWarning: "Bu işlem tüm uSync geçmiş verilerini silecek.",
+    empty: "Henüz hiçbir şey senkronize etmediniz",
+    disabled: "uSync Geçmişi devre dışı",
+  },
+};

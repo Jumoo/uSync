@@ -1,0 +1,8 @@
+export default {
+  uSyncHistory: {
+    clear: "清除",
+    clearWarning: "這將清除所有 uSync 歷程記錄資料。",
+    empty: "您還沒有同步任何內容",
+    disabled: "uSync 歷程記錄已停用",
+  },
+};

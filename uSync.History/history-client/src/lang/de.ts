@@ -1,0 +1,8 @@
+export default {
+  uSyncHistory: {
+    clear: "Leeren",
+    clearWarning: "Dadurch werden alle uSync-Verlaufsdaten gelöscht.",
+    empty: "Sie haben noch nichts synchronisiert",
+    disabled: "uSync-Verlauf ist deaktiviert",
+  },
+};

@@ -1,0 +1,8 @@
+export default {
+  uSyncHistory: {
+    clear: "Очистити",
+    clearWarning: "Усі дані історії uSync буде видалено.",
+    empty: "Ви ще нічого не синхронізували",
+    disabled: "Історію uSync вимкнено",
+  },
+};
