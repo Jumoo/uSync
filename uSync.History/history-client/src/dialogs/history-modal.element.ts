@@ -31,7 +31,7 @@ export class HistorySidebarElement
     return html`<umb-body-layout
       ><div slot="header">
         <h3>
-          ${this.data?.item.method ?? "History"} @
+          ${this.data?.item.method ?? this.localize.term("uSyncHistory_history")} @
           ${this.localize.date(this.data?.item.date ?? "", TimeFormatOptions)}
         </h3>
         ${this.data?.item.username}

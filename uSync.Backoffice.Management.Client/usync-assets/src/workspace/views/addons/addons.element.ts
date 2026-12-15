@@ -57,7 +57,7 @@ export class uSyncAddOnsElement extends UmbElementMixin(LitElement) {
 								target="_blank"
 								color="positive"
 								look="primary"
-								label="Find out more"></uui-button>
+								label=${this.localize.termOrDefault('uSync_findOutMore', 'Find out more')}></uui-button>
 						</div>
 					</div>
 				</div>

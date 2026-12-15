@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync voert dit proces op de achtergrond uit. Als u van deze pagina navigeert, blijft het doorlopen.',
 
+		dismissBackgroundRun: 'Draait het niet echt? Deze weergave resetten',
+
 		connectionLost:
 			'De verbinding met de server is verbroken. Het proces blijft op de achtergrond draaien, maar u ziet hier geen updates.',
 
@@ -82,11 +84,51 @@ export default {
 
 		changeAction: 'Actie',
 		changeItem: 'Item',
-		changeDiffrence: 'Verschil',
+		changeDifference: 'Verschil',
+
+		changeProperty: 'Eigenschap',
+		changeRawXml: 'Ruwe XML',
+		changeError: 'Fout',
+		changeWarning: 'Waarschuwing',
+
+		diffOneChange: '1 wijziging',
+		diffChangeCount: '{0} wijzigingen',
+		diffChangeCapped: '{0} van {1} wijzigingen',
+		diffMoreChanges: '+{0} meer wijzigingen',
+		diffMoreChangesAtLeast: '+{0} of meer wijzigingen',
+		diffLineCount: '+{0} / -{1} regels',
+		diffShowUnchanged: '{0} ongewijzigde regels tonen',
+		diffHideUnchanged: 'Ongewijzigde regels verbergen',
+
+		diffValueChanged: 'Waarde gewijzigd',
+		diffValueAdded: 'Waarde toegevoegd',
+		diffValueRemoved: 'Waarde verwijderd',
+		diffReordered: 'Items opnieuw gesorteerd',
+
+		diffMaskedShort: 'Verborgen waarde',
+		diffMasked: 'Deze waarde is verborgen en kan niet worden vergeleken',
+		diffTooLargeShort: 'Te groot om te vergelijken',
+		diffTooLarge: 'Deze waarde is te groot om te vergelijken, daarom worden de ruwe waarden getoond',
+		diffDegraded: 'Deze vergelijking was te groot om volledig te berekenen en is daarom vereenvoudigd',
+
+		diffAdded: 'Toegevoegd',
+		diffRemoved: 'Verwijderd',
+		diffChanged: 'Gewijzigd',
+		diffOldValue: 'Oude waarde',
+		diffNewValue: 'Nieuwe waarde',
+
+		diffShowRaw: 'Ruwe waarden tonen',
+		diffHideRaw: 'Ruwe waarden verbergen',
+		diffPath: 'Pad: {0}',
+		diffCopyPath: 'Pad kopiëren',
+		diffExpandedNote: 'Deze waarde bevat gecodeerde JSON, die is uitgeklapt',
+
 		changeCreate: 'Dit item bestaat niet in Umbraco en wordt aangemaakt',
 		noChangesImport: 'Er zijn geen wijzigingen aangebracht aan dit item',
 		noChangesReport: 'Geen wijzigingen gedetecteerd',
 		noChangesDelete: 'Dit item is verwijderd uit Umbraco',
+		noChangesUpdate: 'Dit item wordt bijgewerkt',
+		noChangesWillChange: 'Dit item wordt gewijzigd',
 
 		importHeader: 'Importeren vanuit bestand',
 
@@ -128,8 +170,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(In de volledige uSync-release zal de conversie hier plaatsvinden.)</em></p>`,
 
-		legacyCopy: `<h4>Kopiëren naar uSync/v14</h4>
-					<p>U kunt uw %0%-map kopiëren naar de ~/uSync/v14-map<br />en een import uitvoeren.</p>
+		legacyCopy: `<h4>Kopiëren naar %1%</h4>
+					<p>U kunt uw %0%-map kopiëren naar de %1%-map<br />en een import uitvoeren.</p>
 					<p>Als er niets geconverteerd hoeft te worden, zou alles correct moeten importeren.</p>
 					<p><strong>Verwijder of hernoem de %0%-map om deze popup te voorkomen</strong></p>`,
 
@@ -152,12 +194,42 @@ export default {
 		legacyIgnoreContent:
 			'Weet u zeker dat u de bestanden in de verouderde uSync-map wilt negeren?',
 
+		legacyHeadline: 'Verouderde uSync-map gevonden',
+		legacyFilesHeadline: 'Verouderde uSync-bestanden gevonden',
+		legacyFound: 'uSync heeft een oude uSync-map gevonden op <strong>%0%</strong>. Waarschijnlijk moet de inhoud op de een of andere manier geconverteerd worden.',
+		legacyObsoleteHeadline: 'Verouderde gegevenstypen',
+		legacyObsoleteIntro: 'De volgende gegevenstypen, gevonden in de verouderde map, worden niet meer ondersteund in Umbraco 14+ en moeten geconverteerd worden.',
+		legacyConvert: 'U kunt deze gegevenstypen converteren met <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'v%0%-map overschrijven',
+		legacyOverwriteDesc: 'Kopieer de inhoud van de verouderde map naar de nieuwe %0%-map',
+		legacyCopyConfirm: 'Kopiëren',
+		legacyIgnore: 'Verouderde map negeren',
+		legacyIgnoreDesc: 'Negeer de verouderde map en ga verder',
+		legacyIgnoreConfirm: 'Negeren',
+
 		errorHeader:
 			'Dit item heeft een fout ondervonden tijdens het proces. De details staan hieronder:',
 
 		uploadIntro: 'Selecteer een zip-bestand met uSync-bestanden die u wilt uploaden',
 		uploadSuccess: 'De bestanden zijn geüpload en uitgepakt naar de uSync-map',
 		uploadError: 'Er is een fout opgetreden bij het uploaden van de bestanden',
+		selectZipFile: 'Selecteer uSync-zipbestand',
+		viewError: 'Fout bekijken',
+		findOutMore: 'Meer informatie',
+
+		itemTypeILanguage: 'Taal',
+		itemTypeIDictionaryItem: 'Woordenboekitem',
+		itemTypeIDataType: 'Datatype',
+		itemTypeITemplate: 'Sjabloon',
+		itemTypeIContentType: 'Documenttype',
+		itemTypeIMediaType: 'Mediatype',
+		itemTypeIMemberType: 'Ledentype',
+		itemTypeIContent: 'Inhoud',
+		itemTypeIMedia: 'Media',
+		itemTypeIDomain: 'Domein',
+		itemTypeIWebhook: 'Webhook',
+		itemTypeIRelationType: 'Relatietype',
+		itemTypeMediaFile: 'Mediabestand',
 
 		ILanguage: 'Taal',
 		IDictionaryItem: 'Woordenboekitems',
@@ -172,6 +244,10 @@ export default {
 		IWebhook: 'Webhooks',
 		IRelationType: 'Relatietypen',
 		MediaFile: 'Mediabestanden',
+		IFile: 'Bestanden',
+		IScript: 'Scripts',
+		IStylesheet: 'Stylesheets',
+		IPartialView: 'Partial views',
 		XElement: 'Overig',
 		LanguageHandler: 'Talen',
 		DictionaryHandler: 'Woordenboekitems',
@@ -207,7 +283,7 @@ export default {
 		uiEnabledGroupsDesc: 'Handlergroepen die zichtbaar/bruikbaar zijn op het dashboard',
 
 		failOnMissingParent: 'Fout bij ontbrekend bovenliggend item',
-		failOnMissingParentDesc: 'Fout bij ontbrekend bovenliggend item',
+		failOnMissingParentDesc: 'Laat de import van een item mislukken als het bovenliggende item ontbreekt',
 
 		currentHandlerSet: 'Huidige set',
 

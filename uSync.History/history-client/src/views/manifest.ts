@@ -8,7 +8,7 @@ const workspace: UmbExtensionManifest = {
   js: () => import("./history-view.element.js"),
   weight: 125,
   meta: {
-    label: "History",
+    label: "#uSyncHistory_history",
     pathname: "history",
     icon: "icon-history",
   },
