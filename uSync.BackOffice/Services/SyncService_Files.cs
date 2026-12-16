@@ -7,6 +7,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Threading.Tasks;
 
+using uSync.BackOffice.Services;
 using uSync.BackOffice.SyncHandlers.Models;
 
 namespace uSync.BackOffice;
@@ -50,8 +51,6 @@ public partial class SyncService
 
         var resolvedTarget = _syncFileService.GetAbsPath(target);
 
-        var fullTarget = Path.GetFullPath(resolvedTarget);
-
         using (var zip = new ZipArchive(zipArchive, ZipArchiveMode.Read))
         {
             if (zip == null)
@@ -60,24 +59,7 @@ public partial class SyncService
             if (!zip.Entries.Any(x => x.FullName.EndsWith(_uSyncConfig.Settings.DefaultExtension)))
                 throw new Exception("contains no uSync files");
 
-            foreach (var entry in zip.Entries)
-            {
-                // things that might be folders. 
-                if (entry.Length == 0) continue;
-
-                var filePath = GetOSDependentPath(entry.FullName);
-
-                var destination = Path.GetFullPath(Path.Combine(resolvedTarget, filePath));
-                if (!destination.StartsWith(fullTarget))
-                    throw new InvalidOperationException("Invalid file path");
-
-                var destinationFolder = Path.GetDirectoryName(destination);
-
-                if (destinationFolder is not null && Directory.Exists(destinationFolder) is false)
-                    Directory.CreateDirectory(destinationFolder);
-
-                entry.ExtractToFile(destination, true);
-            }
+            SyncZipExtractor.Extract(zip, resolvedTarget);
         }
     }
 
@@ -101,10 +83,6 @@ public partial class SyncService
 
         return cleanFile.Substring(cleanRoot.Length).TrimStart(Path.DirectorySeparatorChar);
     }
-
-    private static string GetOSDependentPath(string file)
-        => file.Replace(Path.AltDirectorySeparatorChar, Path.DirectorySeparatorChar)
-            .Trim(Path.DirectorySeparatorChar);
 
     private static string CleanPathForZip(string path)
         => Path.GetFullPath(
