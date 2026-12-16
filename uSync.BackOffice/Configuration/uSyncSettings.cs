@@ -258,6 +258,10 @@ public class uSyncSettings
     ///  Move the uSync tree to it's own section in the back office. 
     ///  (requires a restart to take effect).
     /// </summary>
+    /// <remarks>
+    ///  access to the uSync section is a privileged permission, users who have it can
+    ///  run imports and exports without access to the Settings section.
+    /// </remarks>
     [DefaultValue(false)]
     public bool MoveToSection { get; set; } = false;
 

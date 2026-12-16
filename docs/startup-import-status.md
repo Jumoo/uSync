@@ -18,6 +18,10 @@ It needs an authenticated backoffice user with access to the uSync tree, like th
 endpoints. For a pipeline, create an Umbraco API user, give it a user group with access to the
 uSync section, and get a token with the client credentials flow.
 
+> **The uSync section is a privileged permission.** Those credentials can also run imports and
+> exports, not just read the status. Use an API user that does nothing else, and keep its client
+> secret safe. See [Who can use uSync](permissions.md).
+
 The response:
 
 ```json
