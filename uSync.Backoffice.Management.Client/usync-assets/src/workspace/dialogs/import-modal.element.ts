@@ -57,7 +57,10 @@ export class uSyncImportModalDialog extends UmbModalBaseElement<any, any> {
 				() => html`${this.localize.termOrDefault('uSync_uploadError', 'There was an error uploading the files')} ${this.result?.errors}`,
 			)}
 			<div slot="actions">
-				<uui-button id="continue" label="Import" @click="${this.#onImport}"></uui-button>
+				<uui-button
+					id="continue"
+					label=${this.localize.termOrDefault('uSync_Import', 'Import')}
+					@click="${this.#onImport}"></uui-button>
 			</div>`;
 	}
 

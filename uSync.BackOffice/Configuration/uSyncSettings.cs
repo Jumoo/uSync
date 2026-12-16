@@ -288,6 +288,10 @@ public class uSyncSettings
     ///  set to false to put it back in the settings section.
     ///  (requires a restart to take effect).
     /// </summary>
+    /// <remarks>
+    ///  access to the uSync section is a privileged permission, users who have it can
+    ///  run imports and exports without access to the Settings section.
+    /// </remarks>
     [DefaultValue(true)]
     public bool MoveToSection { get; set; } = true;
 
