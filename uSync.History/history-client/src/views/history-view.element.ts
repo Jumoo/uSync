@@ -110,7 +110,7 @@ export class uSyncHistoryElement extends UmbLitElement {
       ><uui-table>${this.renderTableHead()}${items}</uui-table>
       <div slot="footer-info" class="footer">
         <uui-button
-          label="Clear"
+          label=${this.localize.term("uSyncHistory_clear")}
           look="primary"
           color="danger"
           @click=${this.#onclick}
@@ -131,10 +131,15 @@ export class uSyncHistoryElement extends UmbLitElement {
           name="usync-logo"
           style="font-size: 20px; color: #aaa"
         ></umb-icon></uui-table-head-cell
-      ><uui-table-head-cell>Method</uui-table-head-cell
-      ><uui-table-head-cell>Changes</uui-table-head-cell
-      ><uui-table-head-cell>User</uui-table-head-cell
-      ><uui-table-head-cell>Date</uui-table-head-cell></uui-table-head
+      ><uui-table-head-cell
+        >${this.localize.term("uSyncHistory_method")}</uui-table-head-cell
+      ><uui-table-head-cell
+        >${this.localize.term("uSyncHistory_changes")}</uui-table-head-cell
+      ><uui-table-head-cell
+        >${this.localize.term("general_user")}</uui-table-head-cell
+      ><uui-table-head-cell
+        >${this.localize.term("general_date")}</uui-table-head-cell
+      ></uui-table-head
     >`;
   }
 

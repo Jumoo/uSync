@@ -59,12 +59,12 @@ export class uSyncLegacyModalElement extends UmbModalBaseElement<
 				<div slot="actions">
 					<uui-button
 						id="cancel"
-						label="cancel"
+						label=${this.localize.term('general_cancel')}
 						@click=${this.#onClose}>${this.localize.term('general_cancel')}</uui-button>
 					<uui-button id="copy" label="copy" look="primary" color="danger" @click=${this.#onCopy}
 						>${migrations.length > 0 && migrations.some((m) => !this._skipped.has(m.id))
 							? 'Migrate and copy'
-							: 'Copy'}</uui-button
+							: this.localize.termOrDefault('uSync_legacyCopyConfirm', 'Copy')}</uui-button
 					>
 				</div>
 			</umb-body-layout>

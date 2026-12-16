@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync führt diesen Prozess im Hintergrund aus. Wenn Sie diese Seite verlassen, wird er weiterhin ausgeführt.',
 
+		dismissBackgroundRun: 'Läuft nicht wirklich? Diese Ansicht zurücksetzen',
+
 		connectionLost:
 			'Die Verbindung zum Server wurde unterbrochen. Der Prozess wird im Hintergrund weiter ausgeführt, aber Sie werden hier keine Aktualisierungen sehen.',
 
@@ -82,11 +84,51 @@ export default {
 
 		changeAction: 'Aktion',
 		changeItem: 'Element',
-		changeDiffrence: 'Unterschied',
+		changeDifference: 'Unterschied',
+
+		changeProperty: 'Eigenschaft',
+		changeRawXml: 'Roh-XML',
+		changeError: 'Fehler',
+		changeWarning: 'Warnung',
+
+		diffOneChange: '1 Änderung',
+		diffChangeCount: '{0} Änderungen',
+		diffChangeCapped: '{0} von {1} Änderungen',
+		diffMoreChanges: '+{0} weitere Änderungen',
+		diffMoreChangesAtLeast: '+{0} oder mehr Änderungen',
+		diffLineCount: '+{0} / -{1} Zeilen',
+		diffShowUnchanged: '{0} unveränderte Zeilen anzeigen',
+		diffHideUnchanged: 'Unveränderte Zeilen ausblenden',
+
+		diffValueChanged: 'Wert geändert',
+		diffValueAdded: 'Wert hinzugefügt',
+		diffValueRemoved: 'Wert entfernt',
+		diffReordered: 'Elemente neu angeordnet',
+
+		diffMaskedShort: 'Verborgener Wert',
+		diffMasked: 'Dieser Wert ist verborgen und kann nicht verglichen werden',
+		diffTooLargeShort: 'Zu groß zum Vergleichen',
+		diffTooLarge: 'Dieser Wert ist zu groß zum Vergleichen, daher werden stattdessen die Rohwerte angezeigt',
+		diffDegraded: 'Dieser Vergleich war zu umfangreich für eine vollständige Berechnung und wurde daher vereinfacht',
+
+		diffAdded: 'Hinzugefügt',
+		diffRemoved: 'Entfernt',
+		diffChanged: 'Geändert',
+		diffOldValue: 'Alter Wert',
+		diffNewValue: 'Neuer Wert',
+
+		diffShowRaw: 'Rohwerte anzeigen',
+		diffHideRaw: 'Rohwerte ausblenden',
+		diffPath: 'Pfad: {0}',
+		diffCopyPath: 'Pfad kopieren',
+		diffExpandedNote: 'Dieser Wert enthält kodiertes JSON, das aufgeklappt wurde',
+
 		changeCreate: 'Dieses Element existiert nicht in Umbraco und wird erstellt',
 		noChangesImport: 'Es wurden keine Änderungen an diesem Element vorgenommen',
 		noChangesReport: 'Keine Änderungen erkannt',
 		noChangesDelete: 'Dieses Element wurde aus Umbraco gelöscht',
+		noChangesUpdate: 'Dieses Element wird aktualisiert',
+		noChangesWillChange: 'Dieses Element wird geändert',
 
 		importHeader: 'Aus Datei importieren',
 
@@ -128,8 +170,8 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a> konvertieren<br />
 					<em>(In der vollständigen uSync-Version wird die Konvertierung hier stattfinden.)</em></p>`,
 
-		legacyCopy: `<h4>Nach uSync/v14 kopieren</h4>
-					<p>Sie können Ihren %0%-Ordner in den ~/uSync/v14-Ordner kopieren<br />und einen Import ausführen.</p>
+		legacyCopy: `<h4>Nach %1% kopieren</h4>
+					<p>Sie können Ihren %0%-Ordner in den %1%-Ordner kopieren<br />und einen Import ausführen.</p>
 					<p>Wenn nichts konvertiert werden muss, sollte alles korrekt importiert werden.</p>
 					<p><strong>Entfernen oder benennen Sie den %0%-Ordner um, um dieses Popup zu verhindern</strong></p>`,
 
@@ -152,12 +194,42 @@ export default {
 		legacyIgnoreContent:
 			'Möchten Sie die Dateien im Legacy-uSync-Ordner wirklich ignorieren?',
 
+		legacyHeadline: 'Legacy-uSync-Ordner erkannt',
+		legacyFilesHeadline: 'Legacy-uSync-Dateien erkannt',
+		legacyFound: 'uSync hat einen alten uSync-Ordner unter <strong>%0%</strong> gefunden. Der Inhalt muss wahrscheinlich auf irgendeine Weise konvertiert werden.',
+		legacyObsoleteHeadline: 'Veraltete Datentypen',
+		legacyObsoleteIntro: 'Die folgenden Datentypen aus dem Legacy-Ordner werden in Umbraco 14+ nicht mehr unterstützt und müssen konvertiert werden.',
+		legacyConvert: 'Sie können diese Datentypen mit <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a> konvertieren',
+		legacyOverwrite: 'v%0%-Ordner überschreiben',
+		legacyOverwriteDesc: 'Den Inhalt des Legacy-Ordners in den neuen %0%-Ordner kopieren',
+		legacyCopyConfirm: 'Kopieren',
+		legacyIgnore: 'Legacy-Ordner ignorieren',
+		legacyIgnoreDesc: 'Den Legacy-Ordner ignorieren und fortfahren',
+		legacyIgnoreConfirm: 'Ignorieren',
+
 		errorHeader:
 			'Bei diesem Element ist während des Prozesses ein Fehler aufgetreten. Die Details sind unten aufgeführt:',
 
 		uploadIntro: 'Wählen Sie eine ZIP-Datei mit uSync-Dateien aus, die Sie hochladen möchten',
 		uploadSuccess: 'Die Dateien wurden hochgeladen und in den uSync-Ordner extrahiert',
 		uploadError: 'Beim Hochladen der Dateien ist ein Fehler aufgetreten',
+		selectZipFile: 'uSync-ZIP-Datei auswählen',
+		viewError: 'Fehler anzeigen',
+		findOutMore: 'Mehr erfahren',
+
+		itemTypeILanguage: 'Sprache',
+		itemTypeIDictionaryItem: 'Wörterbucheintrag',
+		itemTypeIDataType: 'Datentyp',
+		itemTypeITemplate: 'Vorlage',
+		itemTypeIContentType: 'Dokumenttyp',
+		itemTypeIMediaType: 'Medientyp',
+		itemTypeIMemberType: 'Mitgliedstyp',
+		itemTypeIContent: 'Inhalt',
+		itemTypeIMedia: 'Medien',
+		itemTypeIDomain: 'Domain',
+		itemTypeIWebhook: 'Webhook',
+		itemTypeIRelationType: 'Beziehungstyp',
+		itemTypeMediaFile: 'Mediendatei',
 
 		ILanguage: 'Sprache',
 		IDictionaryItem: 'Wörterbuchelemente',
@@ -172,6 +244,10 @@ export default {
 		IWebhook: 'Webhooks',
 		IRelationType: 'Beziehungstypen',
 		MediaFile: 'Mediendateien',
+		IFile: 'Dateien',
+		IScript: 'Skripte',
+		IStylesheet: 'Stylesheets',
+		IPartialView: 'Partial Views',
 		XElement: 'Sonstiges',
 		LanguageHandler: 'Sprachen',
 		DictionaryHandler: 'Wörterbuchelemente',
@@ -207,7 +283,7 @@ export default {
 		uiEnabledGroupsDesc: 'Handler-Gruppen, die im Dashboard angezeigt/verwendet werden können',
 
 		failOnMissingParent: 'Fehler bei fehlendem Elternelement',
-		failOnMissingParentDesc: 'Fehler bei fehlendem Elternelement',
+		failOnMissingParentDesc: 'Den Import eines Elements fehlschlagen lassen, wenn sein übergeordnetes Element fehlt',
 
 		currentHandlerSet: 'Aktuelles Set',
 

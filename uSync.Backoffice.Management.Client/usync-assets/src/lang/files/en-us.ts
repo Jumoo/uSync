@@ -71,6 +71,8 @@ export default {
 		runningInBackground:
 			'uSync is running this process in background, if you navigate away from this page it will continue to run.',
 
+		dismissBackgroundRun: 'Not actually running? Reset this view',
+
 		connectionLost:
 			'the connection to the server has been lost, the process will continue to run in the background but you will not see updates here.',
 
@@ -82,7 +84,7 @@ export default {
 
 		changeAction: 'Action',
 		changeItem: 'Item',
-		changeDiffrence: 'Difference',
+		changeDifference: 'Difference',
 
 		changeProperty: 'Property',
 		changeRawXml: 'Raw XML',
@@ -162,7 +164,7 @@ export default {
 		changeTypeRemoved: 'Removed',
 
 		legacyInfo: `<p>uSync has found a legacy uSync folder at <strong>%0%</strong>.<br />
-						Its likely that the content in it will need coverting in someway</p>`,
+						It's likely that the content in it will need converting in some way</p>`,
 
 		legacyObsolete: `<h4>Obsolete DataTypes</h4>
 				<ul>%0%</ul>
@@ -170,10 +172,10 @@ export default {
 					<a href="https://github.com/Jumoo/uSyncMigrations" target="_blank">uSync.Migrations</a><br />
 					<em>(In the full uSync release conversion will happen here.)</em></p>`,
 
-		legacyCopy: `<h4>Copy to uSync/v14</h4>
-					<p>You can copy your %0% folder to the ~/uSync/v14 folder<br />and run an import.</p>
+		legacyCopy: `<h4>Copy to %1%</h4>
+					<p>You can copy your %0% folder to the %1% folder<br />and run an import.</p>
 					<p>If nothing needs converting, then everything should import.</p>
-					<p><strong>Remove or rename the %0% folder to prevent this	popup</strong></p>`,
+					<p><strong>Remove or rename the %0% folder to prevent this popup</strong></p>`,
 
 		hmacMismatch: `<h4>HMAC Mismatch <uui-icon name="alert"></uui-icon></h4>
 			<p>It looks like the <code>Imaging:HMAC</code> setting used to generate the files in the uSync folder does not match the current setting for this site.</p>
@@ -194,12 +196,31 @@ export default {
 		legacyIgnoreContent:
 			'Are you sure you want to ignore the files in the legacy uSync folder?',
 
+		legacyHeadline: 'Legacy uSync folder detected',
+		legacyFilesHeadline: 'Legacy uSync files detected',
+		legacyFound:
+			'uSync has found an old uSync folder at <strong>%0%</strong>. It is likely that the content will need converting in some way.',
+		legacyObsoleteHeadline: 'Obsolete DataTypes',
+		legacyObsoleteIntro:
+			'The following DataTypes - found in the legacy folder - are no longer supported in Umbraco 14+ and will need to be converted.',
+		legacyConvert:
+			'You can convert these DataTypes using <a href="https://github.com/Jumoo/uSyncMigrations" target="_blank" rel="noopener">uSync.Migrations</a>',
+		legacyOverwrite: 'Overwrite v%0% folder',
+		legacyOverwriteDesc: 'Copy the contents of the legacy folder to the new %0% folder',
+		legacyCopyConfirm: 'Copy',
+		legacyIgnore: 'Ignore legacy folder',
+		legacyIgnoreDesc: 'Ignore the legacy folder and continue',
+		legacyIgnoreConfirm: 'Ignore',
+
 		errorHeader:
 			'This item encountered an error during the process, the details are below:',
 
 		uploadIntro: 'Select a zip file containing uSync files that you want to upload',
 		uploadSuccess: 'The files have been uploaded and extracted to the uSync folder',
 		uploadError: 'There was an error uploading the files',
+		selectZipFile: 'Select uSync zip file',
+		viewError: 'View error',
+		findOutMore: 'Find out more',
 
 		itemTypeILanguage: 'Language',
 		itemTypeIDictionaryItem: 'Dictionary item',
@@ -268,7 +289,7 @@ export default {
 		uiEnabledGroupsDesc: 'Handler groups that can be seen/used on the dashboard',
 
 		failOnMissingParent: 'Fail on missing parent',
-		failOnMissingParentDesc: 'Fail on missing parent',
+		failOnMissingParentDesc: 'Fail the import of an item when its parent item is missing',
 
 		currentHandlerSet: 'Current Set',
 

@@ -74,7 +74,7 @@ export class uSyncResultRow extends UmbLitElement {
 			: html` <uui-button
 					look="outline"
 					color="danger"
-					label="View error"
+					label=${this.localize.termOrDefault('uSync_viewError', 'View error')}
 					compact
 					@click=${(e: Event) => this.#viewError(e, result)}></uui-button>`;
 	}

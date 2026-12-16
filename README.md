@@ -49,6 +49,8 @@ dotnet add package uSync
 
 Run the site and open **Settings > uSync** in the backoffice. With no configuration uSync exports settings and content to `uSync/v18` in the site's root folder.
 
+Access to uSync is a privileged permission, because an import can change almost anything on the site. See [who can use uSync](./docs/permissions.md) before you give it to anyone who isn't an administrator.
+
 The uSync major version matches the Umbraco major version, so uSync 17 runs on Umbraco 17.
 
 | Umbraco | uSync | Branch |
