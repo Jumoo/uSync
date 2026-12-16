@@ -247,6 +247,12 @@ export class uSyncChangeDetail extends UmbLitElement {
 						diff.totalCount,
 					);
 				}
+				if (diff.totalCount === 0) {
+					// the values are the same, only their order (or formatting) isn't.
+					return this.localize.term(
+						diff.reordered.length > 0 ? 'uSync_diffReordered' : 'uSync_noChange',
+					);
+				}
 				if (diff.totalCount === 1) return this.localize.term('uSync_diffOneChange');
 				return this.localize.term('uSync_diffChangeCount', diff.totalCount);
 			}
