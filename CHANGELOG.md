@@ -9,6 +9,22 @@ re-export), see [`changes/format.md`](changes/format.md).
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 History is backfilled from the v18 release history starting at `v18.0.0`.
 
+## [18.3.5] - 2026-12-16
+
+### Changed
+
+- **Importing from a zip file needs an administrator.** Uploading a zip to
+  import is now limited to users in the Administrators group, the same as
+  downloading one. Other users no longer see the File import and export
+  buttons. They can still run reports, imports and exports. (#1339)
+
+- **Zip uploads are checked more strictly.** An upload is refused if any file
+  in it would land outside the import folder, or if it holds more than
+  500,000 files or expands past 4 GB. (#1341)
+
+- Repository links in the packages point at
+  [Jumoo/uSync](https://github.com/Jumoo/uSync). (#1332)
+
 ## [18.3.4] - 2026-11-30
 
 ### Added
