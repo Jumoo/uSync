@@ -7,8 +7,14 @@ using uSync.Core.Serialization;
 namespace uSync.Core.Mapping;
 
 /// <summary>
-///  restore the /r/n to the string when the xml strips it out :( 
+///  keeps the line breaks in a repeatable textstrings value as \n.
 /// </summary>
+/// <remarks>
+///  Umbraco saves the lines joined with \n (and reads \r\n, \r or \n). Values
+///  can reach the database with \r\n too (older versions of this mapper put
+///  them there), so we write \n on export and on import, and the same lines
+///  always give the same value whichever site or file they came from (#1345).
+/// </remarks>
 public class RepeatableValueMapper : SyncValueMapperBase, ISyncMapper
 {
     public RepeatableValueMapper(IEntityService entityService)
@@ -20,6 +26,12 @@ public class RepeatableValueMapper : SyncValueMapperBase, ISyncMapper
     public override string[] Editors { get; } = [
         Constants.PropertyEditors.Aliases.MultipleTextstring
     ];
+
+    public override async Task<string?> GetExportValueAsync(object value, string editorAlias)
+    {
+        var exportValue = await base.GetExportValueAsync(value, editorAlias);
+        return NormaliseLineEndings(exportValue);
+    }
 
     public override Task<string?> GetImportValueAsync(string value, string editorAlias, SyncSerializerOptions options)
     {
@@ -33,12 +45,10 @@ public class RepeatableValueMapper : SyncValueMapperBase, ISyncMapper
                 }
             }
 
-            if (!value.Contains('\r'))
-            {
-                return value.Replace("\n", "\r\n");
-            }
-
-            return value;
+            return NormaliseLineEndings(value);
         });
     }
+
+    private static string? NormaliseLineEndings(string? value)
+        => value?.Replace("\r\n", "\n").Replace('\r', '\n');
 }
