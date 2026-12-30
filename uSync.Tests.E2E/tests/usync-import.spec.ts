@@ -1,4 +1,4 @@
-import { type Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { type UiHelpers } from '@umbraco/playwright-testhelpers';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
@@ -34,6 +34,9 @@ async function openUSync(page: Page, umbracoUi: UiHelpers) {
 	return page.locator('usync-action-box').filter({ has: page.getByRole('heading', { name: 'Content', exact: true }) });
 }
 
+// an action with options is a button group, and both its buttons have the same label: the first runs it.
+const actionButton = (box: Locator, name: string) => box.getByRole('button', { name, exact: true }).first();
+
 async function translation(page: Page) {
 	const res = await page.request.get(mapi + 'dictionary/' + key, { headers, timeout: 30000 });
 	if (res.status() === 404) return undefined;
@@ -63,20 +66,20 @@ test.describe('uSync import', () => {
 		writeFileSync(file, dictionaryFile('E2E hello'));
 
 		let settings = await openUSync(page, umbracoUi);
-		await settings.locator('uui-button.action-button[label="Report"]').click();
+		await actionButton(settings, 'Report').click();
 		const results = page.locator('usync-results');
 		await expect(results).toBeVisible({ timeout: 2 * 60 * 1000 });
 		await expect(results.locator('usync-result-group').filter({ hasText: 'Dictionary' })).toBeVisible();
 		expect(await translation(page)).toBeUndefined();
 
-		await settings.locator('uui-button.action-button[label="Import"]').click();
+		await actionButton(settings, 'Import').click();
 		await expect(results).toBeVisible({ timeout: 2 * 60 * 1000 });
 		await expect.poll(() => translation(page), { timeout: 30000 }).toBe('E2E hello');
 
 		// change the file, and the next import changes the item.
 		writeFileSync(file, dictionaryFile('E2E hello again'));
 		settings = await openUSync(page, umbracoUi);
-		await settings.locator('uui-button.action-button[label="Import"]').click();
+		await actionButton(settings, 'Import').click();
 		await expect(page.locator('usync-results')).toBeVisible({ timeout: 2 * 60 * 1000 });
 		await expect.poll(() => translation(page), { timeout: 30000 }).toBe('E2E hello again');
 
